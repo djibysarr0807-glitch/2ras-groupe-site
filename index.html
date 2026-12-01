@@ -3,480 +3,227 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2RAS Groupe</title>
+<title>2RAS Groupe — éditeur de plateformes numériques</title>
+<meta name="description" content="2RAS Groupe réunit des plateformes numériques pour l'éducation et les organisations. Première plateforme : Zitun, la gestion scolaire.">
 <script>
 /* Site de 2RAS Groupe (groupe.2ras-academy.com). Par sécurité, une adresse autre que l'accueil
    ouvre la même page sur zitun.app. */
 (function(){var h=location.hostname,p=location.pathname;if(/(^|\.)zitun\.app$/.test(h))return;
 if(p!=='/'&&p!=='/index.html'){location.replace('https://zitun.app'+p+location.search+location.hash);}})();
 </script>
-<link rel="icon" href="https://zitun.app/favicon.ico?v=4" sizes="16x16 32x32 48x48 64x64">
-<link rel="icon" href="https://zitun.app/favicon.svg?v=4" type="image/svg+xml">
-<link rel="apple-touch-icon" href="https://zitun.app/apple-touch-icon.png?v=4">
-<meta property="og:image" content="https://zitun.app/brand/zitun-og-site.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2A5B'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3E2R%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="2RAS Groupe — éditeur de plateformes numériques">
+<meta property="og:description" content="Un écosystème de plateformes pour l'éducation et les organisations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  sérieux et chaleureux : un éditeur de logiciels qui parle aux directions d'école
-   IDEA   le tableau de bord d'un établissement, posé comme une vraie fiche produit
-   PICTURE une maquette de Zitun (tableau de bord + bulletin + téléphone parent) sur le champ bleu nuit
-   COLOUR bleu nuit Zitun #0B2A5B en grands aplats, blanc, bleu #1D4ED8, bleu ciel #93C5FD en accent
-   TYPE   Montserrat (lettrage du logo) + Inter
-   LAYOUT laptop : titre en haut sur toute la largeur, maquette dessous ; téléphone : titre, maquette, boutons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1428);--ink:light-dark(#0b1a33,#e8eefb);--mute:light-dark(#4a5873,#a9b6d0);--navy:#0B2A5B;--blue:light-dark(#1D4ED8,#6d95f5);--sky:#93C5FD;--soft:light-dark(#eef3fc,#111f3a);--line:light-dark(#d9e2f1,#22345a);--card:light-dark(#ffffff,#0f1d38)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:19px;line-height:1.25}
-p{margin:0}a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}
-/* nav */
-.nav{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:12px max(5vw,16px)}
-.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;font-family:Montserrat,sans-serif;font-weight:800;font-size:22px}
-.brand span{font-weight:600;font-size:15px;color:var(--sky)}
-.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:#dbe6fb}
-.nav nav a:hover{background:rgba(255,255,255,.1);color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:0;font:600 15px/1 Inter,sans-serif;cursor:pointer}
-.btn:focus-visible,.nav a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.b-sky{background:var(--sky);color:#0B2A5B}.b-sky:hover{background:#b7d8fe}
-.b-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}.b-line:hover{background:rgba(255,255,255,.08)}
-.b-blue{background:var(--blue);color:#fff}.b-blue:hover{filter:brightness(1.1)}
-/* hero */
-.hero{background:var(--navy);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
-.hero h1{font-size:clamp(34px,4.8vw,58px)}
-.hero h1 b{font-weight:800}
-.hero .lead{font-size:18px;color:#c9d7f3;max-width:34em}
-.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.stage{position:relative;margin-top:clamp(32px,4vw,56px);height:clamp(300px,38vw,470px)}
-.stage::before{content:"";position:absolute;inset:auto -10vw 0;height:42%;background:linear-gradient(#123a78,#0e3266)}
-/* devices: one composition drawn at 1400x860, scaled to fit */
-.stage{position:relative;margin-top:clamp(28px,4vw,52px);height:auto}
-.stage::before{content:"";position:absolute;inset:auto -10vw 0;height:34%;background:linear-gradient(#123a78,#0e3266)}
-.comp{position:relative;width:1400px;height:860px;transform-origin:0 0}
-.sample{position:relative;text-align:right;color:#9fb4dc;font-size:13px;padding:10px 0 14px}
-.dev{position:absolute;background:#0d1b33;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.dev .scr{position:absolute;overflow:hidden;background:#f8fafc;color:#0f172a;font-family:Inter,sans-serif}
-.dev .in{transform-origin:0 0;position:absolute;left:0;top:0}
-.lap{left:170px;top:0;width:1060px;height:690px;border-radius:22px 22px 0 0;padding:16px}
-.lap .scr{inset:16px;border-radius:6px}
-.lap .in{width:1280px;height:794px;transform:scale(.8)}
-.base{position:absolute;left:100px;top:690px;width:1200px;height:26px;background:linear-gradient(#cfd8e6,#9aa8bd);border-radius:0 0 30px 30px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.base::before{content:"";position:absolute;left:50%;top:0;width:160px;height:9px;margin-left:-80px;background:#8794a9;border-radius:0 0 10px 10px}
-.tab{left:0;top:330px;width:400px;height:530px;border-radius:30px;padding:18px}
-.tab .scr{inset:18px;border-radius:10px}
-.tab .in{width:768px;height:1034px;transform:scale(.4688)}
-.pho{left:1130px;top:360px;width:250px;height:500px;border-radius:40px;padding:11px}
-.pho .scr{inset:11px;border-radius:30px}
-.pho .in{width:390px;height:829px;transform:scale(.5846)}
-/* inside the app */
-.app{display:grid;height:100%;grid-template-rows:56px 1fr}
-.atop{display:flex;align-items:center;gap:12px;padding:0 18px;background:#fff;border-bottom:1px solid #e2e8f0}
-.atop .s{width:36px;height:36px;border-radius:9px;flex:none}
-.yr{font-size:12px;font-weight:600;color:#163a63;background:#eef3f9;border:1px solid #d7e3ef;border-radius:6px;padding:4px 10px}
-.atop .sp{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#475569}
-.av{width:34px;height:34px;border-radius:99px;background:#163a63;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
-.bd{display:grid;grid-template-columns:230px 1fr;overflow:hidden}
-.sb{background:#fff;border-right:1px solid #e2e8f0;padding:14px 12px;font-size:13.5px;color:#334155;overflow:hidden}
-.sb h6{margin:14px 8px 6px;font-size:11px;color:#94a3b8;font-weight:600}
-.sb i{display:flex;gap:10px;align-items:center;font-style:normal;padding:8px 10px;border-radius:8px}
-.sb i::before{content:"";width:14px;height:14px;border-radius:4px;border:2px solid currentColor;opacity:.55;flex:none}
-.sb i.on{background:#1e4b7c;color:#fff}.sb i.on::before{opacity:1}
-.pg{padding:20px 22px;display:grid;gap:14px;align-content:start;overflow:hidden}
-.pg h4{margin:0;font:700 20px Inter,sans-serif;color:#0f172a}.pg .sub{font-size:13px;color:#64748b;margin-top:-10px}
-.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.k{border-radius:12px;padding:13px 15px;color:#fff;box-shadow:0 4px 10px rgba(15,23,42,.12)}
-.k small{display:block;font-size:11px;font-weight:600;opacity:.85}.k b{display:block;font-size:23px;margin-top:3px}
-.g1{background:linear-gradient(135deg,#2563eb,#1e40af)}.g2{background:linear-gradient(135deg,#6366f1,#4338ca)}.g3{background:linear-gradient(135deg,#10b981,#047857)}.g4{background:linear-gradient(135deg,#06b6d4,#0369a1)}.g5{background:linear-gradient(135deg,#f59e0b,#ea580c)}.g6{background:linear-gradient(135deg,#f43f5e,#be123c)}
-.row2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
-.cd{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
-.cd h5{margin:0;font:600 14px Inter,sans-serif}.cd p{margin:2px 0 10px;font-size:12px;color:#64748b}
-.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:9px;align-items:end;height:150px;border-bottom:1px solid #e2e8f0}
-.bars div{display:flex;gap:2px;align-items:end;height:100%}
-.bars span{flex:1;border-radius:3px 3px 0 0}
-.pd{background:#1e4b7c}.du{background:#93c5fd}
-.mo{display:grid;grid-template-columns:repeat(12,1fr);gap:9px;font-size:10.5px;color:#64748b;text-align:center;margin-top:5px}
-.lgd{display:flex;gap:14px;font-size:11.5px;color:#475569;margin-top:8px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.dn{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
-.dn .c{width:120px;height:120px;border-radius:50%;background:conic-gradient(#10b981 0 91%,#f59e0b 91% 95%,#f43f5e 95% 100%);display:grid;place-items:center}
-.dn .c b{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px}
-.dn ul{list-style:none;margin:0;padding:0;font-size:12.5px;display:grid;gap:7px}.dn li span{float:right;font-weight:600}
-.al{display:grid;gap:8px}.al div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:8px 10px;border-radius:8px;background:#fff7ed;color:#9a3412}.al div.r{background:#fff1f2;color:#9f1239}
-/* tablet: professeur, appel */
-.tb .pg{padding:22px}
-.cls{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px}
-.cls b{font-size:17px}.cls span{font-size:13px;color:#64748b}
-.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cnt div{border-radius:10px;padding:10px 12px;font-size:12px;font-weight:600}.cnt b{display:block;font-size:22px}
-.st{display:grid;gap:8px}
-.st div{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px;font-size:14px}
-.st .av{width:36px;height:36px;font-size:12px}
-.st small{display:block;color:#64748b;font-size:12px}
-.tg{display:flex;gap:4px}.tg em{font-style:normal;font-size:12px;font-weight:600;padding:6px 10px;border-radius:7px;background:#f1f5f9;color:#64748b}
-.tg em.p{background:#d1fae5;color:#047857}.tg em.a{background:#ffe4e6;color:#be123c}.tg em.l{background:#fef3c7;color:#b45309}
-.save{background:#1e4b7c;color:#fff;border-radius:10px;padding:13px;text-align:center;font-weight:600;font-size:15px}
-/* phone: apprenant */
-.ph{height:100%;display:grid;grid-template-rows:44px auto 1fr 64px;background:#f8fafc}
-.sbar{display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600}
-.ph .hdr{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;background:#fff;border-bottom:1px solid #e2e8f0}
-.ph .hdr .s{width:34px;height:34px;border-radius:9px}
-.ph .bd2{padding:14px 16px;display:grid;gap:12px;align-content:start;overflow:hidden}
-.hi{background:linear-gradient(135deg,#1e4b7c,#0b2a5b);color:#fff;border-radius:14px;padding:14px 16px}
-.hi b{display:block;font-size:18px}.hi span{font-size:12.5px;opacity:.85}
-.ps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ps div{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:12px;color:#64748b}
-.ps b{display:block;font-size:20px;color:#0f172a}
-.nx{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:13px}
-.nx small{color:#1d4ed8;font-weight:600}.nx b{display:block;font-size:15px;margin:2px 0}
-.nt{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:6px 14px;font-size:13px}
-.nt div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #f1f5f9}.nt div:first-child{border-top:0}
-.nt b{color:#047857}
-.nav2{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e2e8f0;font-size:10.5px;color:#64748b;text-align:center;padding-top:8px}
-.nav2 span::before{content:"";display:block;width:20px;height:20px;margin:0 auto 3px;border-radius:6px;border:2px solid currentColor;opacity:.6}
-.nav2 .on{color:#1e4b7c;font-weight:600}.nav2 .on::before{background:#1e4b7c;opacity:1}
-.lay{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none}.lay.on{opacity:1}
-.prof{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.08);padding:5px;border-radius:12px}
-.tabs button{position:relative;overflow:hidden;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:transparent;color:#c9d7f3;font:600 15px Inter,sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:#fff;color:#0B2A5B}
-.tabs button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.tabs i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#1D4ED8}
-.tabs button[aria-selected=true] i{animation:prog var(--dur,6s) linear forwards}
-.paused .tabs i{animation-play-state:paused}
-@keyframes prog{to{width:100%}}
-.caps{display:grid;flex:1 1 280px}.cap{grid-area:1/1;color:#c9d7f3;font-size:16px;opacity:0;transition:opacity .5s}.cap.on{opacity:1}
-.tbl2{font-size:13.5px}.tbl2 div{display:grid;grid-template-columns:1.8fr repeat(4,1fr);gap:8px;padding:9px 6px;border-top:1px solid #f1f5f9;align-items:center}
-.tbl2.t3 div{grid-template-columns:2.2fr .6fr .8fr}
-.tbl2 div:first-child{border-top:0;color:#64748b;font-size:12px;font-weight:600}
-.tbl2 div>*:not(:first-child){text-align:right}.tbl2 b{color:#1e4b7c}
-.sch{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:center}.sch>b{font-size:14px}
-.live{display:grid;grid-template-columns:1fr 260px;gap:14px}
-.vid{position:relative;height:330px;border-radius:12px;background:linear-gradient(160deg,#1e3a6b,#0b1a33);overflow:hidden}
-.tch{position:absolute;left:40px;bottom:0;width:150px;height:220px}.tch .head{position:absolute;left:45px;top:0;width:62px;height:70px;border-radius:30px;background:#7c4a2d}.tch .body{position:absolute;left:0;bottom:0;width:150px;height:140px;border-radius:70px 70px 0 0;background:#e2e8f0}
-.board{position:absolute;right:30px;top:30px;width:330px;height:190px;background:#f8fafc;border-radius:8px;padding:16px;display:grid;gap:10px;align-content:start;color:#0f172a;font-size:15px;font-family:Georgia,serif}.board b{font-family:Inter,sans-serif;font-size:16px}
-.rec{position:absolute;left:14px;top:12px;font-style:normal;font-size:12px;color:#fecaca;background:rgba(0,0,0,.35);padding:4px 9px;border-radius:99px}
-.nm{position:absolute;left:14px;bottom:12px;font-style:normal;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:4px 9px;border-radius:6px}
-.chat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start;font-size:13px}.chat h5{margin:0;font-size:14px}.chat p{margin:0;color:#334155}.chat b{color:#1e4b7c}
-.inp{margin-top:6px;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;color:#94a3b8}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.tiles div{background:#1e293b;color:#e2e8f0;border-radius:10px;height:84px;display:grid;place-items:center;align-content:center;gap:4px;font-size:12px}
-.bars.b5{grid-template-columns:repeat(4,1fr);gap:40px;padding:0 30px;height:160px}.mo.m5{grid-template-columns:repeat(4,1fr);gap:40px;padding:0 30px}
-.doc{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px 20px;display:grid;gap:10px;font-size:14px}
-.dh{border-bottom:2px solid #1e4b7c;padding-bottom:10px;text-align:center;display:grid;gap:2px}.dh b{color:#1e4b7c;font-size:16px}.dh span{color:#64748b;font-size:12.5px}
-.dfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e2e8f0;padding-top:10px}
-.qr{width:64px;height:64px;background:repeating-conic-gradient(#0f172a 0 25%,#fff 0 50%) 0 0/16px 16px;border:4px solid #0f172a;border-radius:4px}
-.doc small{color:#64748b;font-size:11.5px}
-.pay2{display:grid;gap:8px}.pay2 span{color:#fff;font-weight:700;text-align:center;padding:12px;border-radius:10px;font-size:14px}
-/* solutions */
-.kick{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.hlogo{height:clamp(40px,5vw,56px);width:auto;display:block}:root[data-theme=dark] .hlogo path[fill='#0B2A5B']{fill:#e8eefb}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hlogo path[fill='#0B2A5B']{fill:#e8eefb}}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;margin-bottom:clamp(32px,4vw,56px)}
-.intro p{font-size:17px;color:var(--mute)}
-.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.role{background:var(--soft);border-radius:16px;padding:22px 20px}
-.role h3{margin-bottom:12px}
-.role ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;color:var(--mute)}
-.role li{padding-left:22px;position:relative}
-.role li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--blue)}
-.who{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
-/* highlights */
-.hl{background:var(--soft)}
-.hls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
-.h{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px;align-content:start}
-.h svg{width:100%;height:120px;border-radius:10px;background:#0B2A5B}
-.h p{color:var(--mute);font-size:15px}
-.cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.cta small{color:var(--mute);font-size:14px}
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.about p{color:var(--mute);font-size:17px;margin-top:14px}
-.vals{display:grid;gap:12px}
-.v{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.v b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--sky);font:800 18px Montserrat,sans-serif}
-.v h3{font-size:17px;margin-bottom:4px}.v p{margin:0;font-size:15px}
-/* contact */
-.contact{background:var(--navy);color:#fff}
-.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
-.contact .lead{color:#c9d7f3;font-size:17px;margin-top:14px}
-.coords{margin-top:24px;display:grid;gap:10px;font-size:16px}
-.coords a{color:var(--sky);font-weight:600}
-form{background:#fff;color:#0b1a33;border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:grid;gap:6px;font-size:14px;font-weight:600}
-label.full{grid-column:1/-1}
-input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid #cdd8ea;border-radius:10px;background:#fff;color:#0b1a33;width:100%}
-textarea{min-height:110px;resize:vertical}
-form .btn{grid-column:1/-1}
-.msg{grid-column:1/-1;display:none;background:#eaf6ef;color:#14532d;border-radius:10px;padding:12px 14px;font-size:15px}
-.msg.show{display:block}
-.err{color:#b42318;font-size:13px;font-weight:500;grid-column:1/-1;display:none}
-footer{background:#071c3f;color:#a9b9d8;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-footer .brand{color:#fff;font-size:18px}
-footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
-footer a{color:#cfdaf0;text-decoration:none}footer a:hover{text-decoration:underline}
-@media(max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.hero .top,.intro,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.hls{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.nav nav{display:none}.roles{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.pho,.tab{animation:rise .9s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+:root{--bg:#EEF2F8;--ink:#0B1B36;--navy:#0B2A5B;--navy2:#123A75;--muted:#475569;--line:#CBD5E1;--accent:#E8590C;--white:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--navy);text-decoration:none}a:hover{color:#1D4ED8}
+h1,h2,h3,.sg{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;padding:14px 22px;border-radius:14px;font-weight:600;border:0;cursor:pointer;font:600 16px Inter,sans-serif}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{color:#fff;filter:brightness(1.07)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{color:#fff;background:#0E3672}
+.btn-white{background:#fff;color:var(--navy)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.ok{color:#166534;background:#DCFCE7}.soon{color:#92400E;background:#FEF3C7}
+nav.top{position:sticky;top:12px;z-index:10;margin-top:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:18px;padding:12px 14px 12px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 2px rgba(11,27,54,.06)}
+nav.top .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;color:var(--navy)}
+nav.top .links{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-weight:500;font-size:15px}
+nav.top .links a{color:#334155}nav.top .links a.btn{color:#fff;padding:11px 18px;font-size:15px}
+header.hero{padding:80px 0 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:56px;align-items:center}
+.hero h1{margin:0;font-size:clamp(40px,5.4vw,70px);font-weight:700}
+.hero p{margin:24px 0 30px;font-size:19px;color:var(--muted)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,112px);gap:14px}
+.hub div{border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:14px}
+.hub .t{background:#fff}.hub .d{background:#fff;border:1.5px dashed #94A3B8;color:#64748B}
+.hub .c{background:var(--navy);color:#fff;border-radius:26px;font:700 22px 'Space Grotesk',sans-serif}.hub .c span{font:500 13px Inter,sans-serif;color:#93C5FD}
+.hub .a{background:var(--accent);color:#fff;font-weight:600}
+section{padding:16px 0 80px}
+section h2{margin:0 0 28px;font-size:clamp(30px,3.4vw,40px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.card h3{margin:0;font-size:22px}
+.card p{margin:0;color:var(--muted)}
+.card .more{margin-top:auto;font-weight:600}
+.zitun{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;padding:36px}
+.zitun .txt{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.zitun .logo{height:42px;width:auto}
+.roles{display:flex;flex-wrap:wrap;gap:8px}.roles span{background:#F1F5F9;border-radius:999px;padding:6px 12px;font-size:13px;color:#334155}
+.mock{background:#F1F5F9;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.mock .dots{display:flex;gap:8px}.mock .dots i{width:10px;height:10px;border-radius:50%;background:#CBD5E1}
+.mock .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mock .tiles i{height:56px;border-radius:10px}
+.mock .chart{height:130px;background:#fff;border-radius:12px;display:flex;align-items:flex-end;gap:8px;padding:12px}.mock .chart i{flex:1;border-radius:4px;background:#93C5FD}
+.mock .bar{height:14px;background:#E2E8F0;border-radius:6px}
+.socle{background:var(--navy);color:#fff;border-radius:32px;padding:clamp(28px,5vw,56px);margin-bottom:80px}
+.socle h2{margin-bottom:12px}.socle>p{margin:0 0 36px;max-width:640px;color:#BFD3F2;font-size:17px}
+.socle .grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.socle .item{background:var(--navy2);border-radius:20px;padding:24px}.socle .item b{display:block;margin-bottom:8px;font-size:18px}.socle .item p{margin:0;color:#BFD3F2;font-size:15px}
+.contact{background:#fff;border-radius:32px;padding:clamp(28px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-bottom:56px}
+.contact h2{margin-bottom:14px}
+.contact .intro p{color:var(--muted);font-size:17px;margin:0 0 16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#334155;font-weight:500}
+label.full,form .full{grid-column:1/-1}
+input,select,textarea{font:inherit;background:#F1F5F9;border:1.5px solid transparent;border-radius:12px;padding:13px;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);background:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note{font-size:13px;color:#64748B;margin:0}
+#err{display:none;color:#B91C1C;font-size:14px;margin:0}
+#ok{display:none;background:#ECFDF5;color:#065F46;border-radius:12px;padding:14px;font-size:15px;margin:0}#ok.show{display:block}
+footer{padding:0 0 44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:#64748B;font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--muted)}
+@media (max-width:640px){form{grid-template-columns:1fr}.zitun{padding:24px}nav.top .links{gap:14px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <clipPath id="sTop"><rect x="-100" y="-100" width="400" height="162"/></clipPath>
-    <symbol id="sIcon" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0B2A5B"/><g transform="translate(24 22) scale(.76)"><path d="M52 42 H148 L52 158 H148" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 42 H148 L52 158 H148" fill="none" stroke="#93C5FD" stroke-width="36.6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#sTop)"/></g></symbol>
-  </defs>
-</svg>
+<div class="wrap">
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#accueil">2RAS <span>Groupe</span></a>
-    <nav aria-label="Navigation principale">
-      <a href="#solutions">Nos solutions</a>
-      <a href="#a-propos">À propos</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn b-sky" href="#contact">Essayer la démo</a>
-  </div>
+<nav class="top" aria-label="Navigation principale">
+<a class="brand" href="#accueil">2RAS Groupe</a>
+<div class="links">
+<a href="#ecosysteme">Écosystème</a>
+<a href="#socle">Socle commun</a>
+<a href="#contact">Contact</a>
+<a class="btn btn-navy" href="#contact">Nous écrire</a>
+</div>
+</nav>
+
+<header class="hero" id="accueil">
+<div>
+<h1>Un écosystème de plateformes, un seul partenaire.</h1>
+<p>2RAS Groupe réunit sous une même signature des logiciels métiers pour l'éducation et les organisations. Commencez par une plateforme, ajoutez les autres quand vous en avez besoin.</p>
+<div class="cta">
+<a class="btn btn-accent" href="#ecosysteme">Voir les plateformes</a>
+<a class="btn btn-white" href="#contact">Prendre contact</a>
+</div>
+</div>
+<div class="hub" aria-hidden="true">
+<div class="t" style="grid-column:2;grid-row:1"><img src="https://zitun.app/brand/zitun-logo-horizontal.svg" alt="" style="max-width:100%;height:34px"></div>
+<div class="d" style="grid-column:1;grid-row:2">Gestion documentaire<br>bientôt</div>
+<div class="c" style="grid-column:2;grid-row:2">2RAS<span>Groupe</span></div>
+<div class="d" style="grid-column:3;grid-row:2">Organisations<br>bientôt</div>
+<div class="a" style="grid-column:2;grid-row:3">Votre prochain projet</div>
+</div>
 </header>
 
-<main>
-<section class="band hero" id="accueil">
-  <div class="wrap">
-    <div class="top">
-      <h1>Nous créons les plateformes numériques <b>des écoles et des organisations</b></h1>
-      <div>
-        <p class="lead">2RAS Groupe conçoit des logiciels simples et fiables pour gérer, enseigner et communiquer. Notre première solution, Zitun, réunit toute la vie d'un établissement sur une seule plateforme.</p>
-        <div class="acts">
-          <a class="btn b-sky" href="#solutions">Découvrir Zitun</a>
-          <a class="btn b-line" href="#contact">Nous contacter</a>
-        </div>
-      </div>
-    </div>
-    <div class="prof"><div class="tabs" role="tablist" aria-label="Profils"><button type="button" role="tab" id="pt0" aria-selected="true" data-p="0"><span>Administration</span><i></i></button><button type="button" role="tab" id="pt1" aria-selected="false" data-p="1"><span>Professeur</span><i></i></button><button type="button" role="tab" id="pt2" aria-selected="false" data-p="2"><span>Apprenant</span><i></i></button><button type="button" role="tab" id="pt3" aria-selected="false" data-p="3"><span>Parent</span><i></i></button></div><div class="caps"><p class="cap on" data-p="0">L'administration pilote tout l'établissement : effectifs, présences, finances.</p><p class="cap" data-p="1">Le professeur fait l'appel, saisit ses notes et organise ses cours.</p><p class="cap" data-p="2">L'apprenant suit ses cours en direct, ses notes et son emploi du temps.</p><p class="cap" data-p="3">Le parent suit la scolarité de son enfant et paie en ligne.</p></div></div>
-    <div class="stage" id="stage" role="img" aria-label="Zitun sur ordinateur, tablette et téléphone, pour chaque profil">
-      <div class="comp" id="comp">
-        <div class="dev lap"><div class="scr"><div class="in"><div class="lay on" data-p="0">
-          <div class="app">
-            <div class="atop"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><span class="yr">2026-2027</span><span class="sp">Institut Horizon Dakar<span class="av">MS</span></span></div>
-            <div class="bd">
-              <div class="sb"><h6>Pilotage</h6><i class="on">Pilotage global</i>
-<h6>Scolarité</h6><i>Apprenant</i><i>Corps Professoral</i><i>Parents</i><i>Relation Entreprise</i><i>Alumni</i>
-<h6>Vie scolaire</h6><i>Emploi du temps</i><i>Fiches d'appel</i><i>Absences</i><i>Examens</i><i>Documents officiels</i>
-<h6>Gestion</h6><i>Finances</i><i>Messagerie</i><i>ZITUN LIVE</i></div>
-              <div class="pg">
-                <h4>Pilotage global</h4><div class="sub">Vue d'ensemble de l'établissement, mise à jour en temps réel</div>
-                <div class="kp">
-                  <div class="k g1"><small>Apprenants inscrits</small><b>842</b></div>
-                  <div class="k g2"><small>Professeurs</small><b>47</b></div>
-                  <div class="k g3"><small>Taux de présence</small><b>94 %</b></div>
-                  <div class="k g1"><small>Encaissé ce mois</small><b>18,6 M FCFA</b></div>
-                  <div class="k g4"><small>Classes</small><b>24</b></div>
-                  <div class="k g2"><small>Matières</small><b>96</b></div>
-                  <div class="k g3"><small>Devoirs en cours</small><b>31</b></div>
-                  <div class="k g1"><small>Encaissement annuel</small><b>142,3 M FCFA</b></div>
-                </div>
-                <div class="row2">
-                  <div class="cd"><h5>Flux de trésorerie</h5><p>Encaissé et reste à percevoir par mois (FCFA)</p>
-                    <div class="bars"><div><span class="pd" style="height:92%"></span><span class="du" style="height:8%"></span></div><div><span class="pd" style="height:64%"></span><span class="du" style="height:12%"></span></div><div><span class="pd" style="height:58%"></span><span class="du" style="height:15%"></span></div><div><span class="pd" style="height:55%"></span><span class="du" style="height:17%"></span></div><div><span class="pd" style="height:61%"></span><span class="du" style="height:14%"></span></div><div><span class="pd" style="height:57%"></span><span class="du" style="height:18%"></span></div><div><span class="pd" style="height:52%"></span><span class="du" style="height:22%"></span></div><div><span class="pd" style="height:49%"></span><span class="du" style="height:25%"></span></div><div><span class="pd" style="height:46%"></span><span class="du" style="height:28%"></span></div><div><span class="pd" style="height:40%"></span><span class="du" style="height:33%"></span></div><div><span class="pd" style="height:18%"></span><span class="du" style="height:20%"></span></div><div><span class="pd" style="height:0%"></span><span class="du" style="height:0%"></span></div></div><div class="mo"><span>Sep</span><span>Oct</span><span>Nov</span><span>Déc</span><span>Jan</span><span>Fév</span><span>Mar</span><span>Avr</span><span>Mai</span><span>Juin</span><span>Juil</span><span>Aoû</span></div>
-                    <div class="lgd"><span><i style="background:#1e4b7c"></i>Encaissé</span><span><i style="background:#93c5fd"></i>Reste à percevoir</span></div>
-                  </div>
-                  <div class="cd"><h5>Répartition des présences</h5><p>Toutes séances enregistrées</p>
-                    <div class="dn"><div class="c"><b>91 %</b></div><ul><li>Présents<span>91 %</span></li><li>Retards<span>4 %</span></li><li>Absents<span>5 %</span></li></ul></div>
-                    <h5 style="margin-top:14px">Alertes</h5>
-                    <div class="al" style="margin-top:8px"><div class="r"><span>3 absences : K. Fall</span><span>L1 Gestion</span></div><div><span>Échéance en retard</span><span>12 familles</span></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-</div><div class="lay" data-p="1"><div class="app"><div class="atop"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><span class="yr">Professeur</span><span class="sp">Institut Horizon Dakar<span class="av">AN</span></span></div><div class="bd"><div class="sb"><i class="">Tableau de bord</i><i class="">Mon planning</i><h6>Enseignement</h6><i class="">Appel numérique</i><i class="">Cahier de texte</i><i class="">Canaux de cours</i><i class="">Devoirs</i><i class="">Quiz</i><i class="on">Notes & évaluations</i><h6>Communication</h6><i class="">ZITUN LIVE</i><i class="">Messagerie</i></div><div class="pg"><h4>Notes & évaluations</h4><div class="sub">Comptabilité générale · Licence 1 Gestion · Semestre 1</div>
-<div class="kp" style="grid-template-columns:repeat(4,1fr)"><div class="k g1"><small>Moyenne de classe</small><b>13,6</b></div><div class="k g3"><small>Taux de réussite</small><b>88 %</b></div><div class="k g2"><small>Évaluations</small><b>3</b></div><div class="k g5"><small>Notes à saisir</small><b>0</b></div></div>
-<div class="cd"><div class="tbl2"><div><span>Apprenant</span><span>Devoir 1</span><span>Contrôle</span><span>Examen (x2)</span><span>Moyenne</span></div><div><span>Aminata Diallo</span><span>15</span><span>14</span><span>16</span><b>15,25</b></div><div><span>Moussa Ndiaye</span><span>12</span><span>13</span><span>11,5</span><b>12</b></div><div><span>Fatou Sow</span><span>17</span><span>16</span><span>18</span><b>17,25</b></div><div><span>Ibrahima Ba</span><span>10</span><span>12</span><span>11</span><b>11</b></div><div><span>Khadija Fall</span><span>13,5</span><span>11</span><span>12</span><b>12,12</b></div><div><span>Omar Gueye</span><span>14</span><span>15</span><span>13</span><b>13,75</b></div><div><span>Ndèye Diop</span><span>16</span><span>17</span><span>15,5</span><b>16</b></div><div><span>Cheikh Thiam</span><span>11</span><span>10,5</span><span>12</span><b>11,38</b></div></div></div></div></div></div></div><div class="lay" data-p="2"><div class="app"><div class="atop"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><span class="yr">Apprenant</span><span class="sp">Institut Horizon Dakar<span class="av">AD</span></span></div><div class="bd"><div class="sb"><i class="">Mon espace</i><h6>Mon parcours</h6><i class="">Emploi du temps</i><i class="">Devoirs</i><i class="">Mes notes</i><i class="">Canaux de cours</i><i class="">Mes quiz</i><i class="">Paiement scolarité</i><h6>Communication</h6><i class="on">ZITUN LIVE</i><i class="">Ma classe</i><i class="">Messagerie</i></div><div class="pg"><h4>ZITUN LIVE · Mathématiques financières</h4><div class="sub">Licence 1 Gestion · en direct depuis 12 min · 31 participants</div>
-<div class="live"><div class="vid"><div class="tch"><span class="head"></span><span class="body"></span></div><div class="board"><b>Intérêts composés</b><span>C<sub>n</sub> = C<sub>0</sub> × (1 + i)<sup>n</sup></span><span>C<sub>3</sub> = 500 000 × 1,05<sup>3</sup> = 578 813</span></div><em class="rec">● Enregistrement</em><em class="nm">M. Ndiaye</em></div>
-<div class="chat"><h5>Discussion</h5><p><b>Fatou S.</b> Pourquoi on met n à la puissance ?</p><p><b>M. Ndiaye</b> Parce que les intérêts s'ajoutent chaque année au capital.</p><p><b>Omar G.</b> C'est clair merci !</p><p><b>Aminata D.</b> On aura un exercice ?</p><div class="inp">Écrire un message…</div></div></div>
-<div class="tiles"><div><span class="av">AD</span>Aminata</div><div><span class="av">FS</span>Fatou</div><div><span class="av">OG</span>Omar</div><div><span class="av">IB</span>Ibrahima</div><div><span class="av">ND</span>Ndèye</div><div><span class="av">CT</span>Cheikh</div></div></div></div></div></div><div class="lay" data-p="3"><div class="app"><div class="atop"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><span class="yr">Parent</span><span class="sp">Institut Horizon Dakar<span class="av">OD</span></span></div><div class="bd"><div class="sb"><i class="on">Suivi scolaire</i><i class="">Emploi du temps</i><i class="">Bulletins</i><h6>Finances</h6><i class="">Paiement scolarité</i><h6>Communication</h6><i class="">Messagerie école</i></div><div class="pg"><h4>Suivi scolaire · Aminata Diallo</h4><div class="sub">Licence 1 Gestion · Semestre 1</div>
-<div class="kp"><div class="k g1"><small>Moyenne générale</small><b>14,2</b></div><div class="k g3"><small>Présence</small><b>96 %</b></div><div class="k g5"><small>Retards</small><b>1</b></div><div class="k g4"><small>Scolarité</small><b>À jour</b></div></div>
-<div class="row2"><div class="cd"><h5>Évolution de la moyenne</h5><p>Par mois</p><div class="bars b5"><div><span class="pd" style="height:62%"></span></div><div><span class="pd" style="height:66%"></span></div><div><span class="pd" style="height:70%"></span></div><div><span class="pd" style="height:71%"></span></div></div><div class="mo m5"><span>Sep</span><span>Oct</span><span>Nov</span><span>Déc</span></div></div>
-<div class="cd"><h5>Dernières notes</h5><div class="nt" style="border:0;padding:0;margin-top:8px"><div><span>Comptabilité générale</span><b>15,5</b></div><div><span>Droit des affaires</span><b>13</b></div><div><span>Anglais des affaires</span><b>16</b></div><div><span>Économie générale</span><b>12,5</b></div></div></div></div></div></div></div></div></div></div></div>
-        <div class="base"></div>
-        <div class="dev tab tb"><div class="scr"><div class="in"><div class="lay on" data-p="0"><div class="app"><div class="atop"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><span class="yr">Administration</span><span class="sp">Institut Horizon Dakar<span class="av">MS</span></span></div><div class="pg"><h4>Finances</h4><div class="sub">Scolarités · novembre 2026</div>
-<div class="cnt"><div style="background:#dbeafe;color:#1e40af"><b>18,6 M</b>Encaissé</div><div style="background:#fef3c7;color:#b45309"><b>4,1 M</b>À percevoir</div><div style="background:#ffe4e6;color:#be123c"><b>12</b>En retard</div></div>
-<div class="cd"><h5>Paiements récents</h5><p>Confirmés par le prestataire de paiement</p>
-<div class="nt" style="border:0;padding:0"><div><span>Aminata Diallo<br><small style="color:#64748b">Licence 1 Gestion · Wave</small></span><b>75 000</b></div><div><span>Moussa Ndiaye<br><small style="color:#64748b">Licence 1 Gestion · Orange Money</small></span><b>75 000</b></div><div><span>Awa Sarr<br><small style="color:#64748b">BTS Marketing · Wave</small></span><b>60 000</b></div><div><span>Cheikh Thiam<br><small style="color:#64748b">Master 1 Finance · Virement</small></span><b>120 000</b></div><div><span>Ndèye Diop<br><small style="color:#64748b">Licence 2 Compta. · Wave</small></span><b>75 000</b></div><div><span>Pape Faye<br><small style="color:#64748b">BTS Marketing · Orange Money</small></span><b>60 000</b></div><div><span>Mariama Cissé<br><small style="color:#64748b">Master 1 Finance · Wave</small></span><b>120 000</b></div></div></div>
-<div class="save">Relancer les familles en retard</div></div></div></div><div class="lay" data-p="1">
-          <div class="app">
-            <div class="atop"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><span class="yr">Professeur</span><span class="sp"><span class="av">AN</span></span></div>
-            <div class="pg">
-              <h4>Appel numérique</h4>
-              <div class="cls"><span><b>Licence 1 Gestion</b><br><span>Comptabilité générale · Salle 4</span></span><span>Lun. 9 h 00</span></div>
-              <div class="cnt"><div style="background:#d1fae5;color:#047857"><b>6</b>Présents</div><div style="background:#fef3c7;color:#b45309"><b>1</b>Retard</div><div style="background:#ffe4e6;color:#be123c"><b>1</b>Absent</div></div>
-              <div class="st"><div><span class="av">AD</span><span>Aminata Diallo<small>Licence 1 Gestion</small></span><span class="tg"><em class="p">Présent</em><em class="">Retard</em><em class="">Absent</em></span></div><div><span class="av">MN</span><span>Moussa Ndiaye<small>Licence 1 Gestion</small></span><span class="tg"><em class="p">Présent</em><em class="">Retard</em><em class="">Absent</em></span></div><div><span class="av">FS</span><span>Fatou Sow<small>Licence 1 Gestion</small></span><span class="tg"><em class="">Présent</em><em class="l">Retard</em><em class="">Absent</em></span></div><div><span class="av">IB</span><span>Ibrahima Ba<small>Licence 1 Gestion</small></span><span class="tg"><em class="p">Présent</em><em class="">Retard</em><em class="">Absent</em></span></div><div><span class="av">KF</span><span>Khadija Fall<small>Licence 1 Gestion</small></span><span class="tg"><em class="">Présent</em><em class="">Retard</em><em class="a">Absent</em></span></div><div><span class="av">OG</span><span>Omar Gueye<small>Licence 1 Gestion</small></span><span class="tg"><em class="p">Présent</em><em class="">Retard</em><em class="">Absent</em></span></div><div><span class="av">ND</span><span>Ndèye Diop<small>Licence 1 Gestion</small></span><span class="tg"><em class="p">Présent</em><em class="">Retard</em><em class="">Absent</em></span></div><div><span class="av">CT</span><span>Cheikh Thiam<small>Licence 1 Gestion</small></span><span class="tg"><em class="p">Présent</em><em class="">Retard</em><em class="">Absent</em></span></div></div>
-              <div class="save">Enregistrer l'appel</div>
-            </div>
-          </div>
-</div><div class="lay" data-p="2"><div class="app"><div class="atop"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><span class="yr">Apprenant</span><span class="sp">Institut Horizon Dakar<span class="av">AD</span></span></div><div class="pg"><h4>Mes notes</h4><div class="sub">Semestre 1 · Licence 1 Gestion</div><div class="cnt"><div style="background:#dbeafe;color:#1e40af"><b>14,2</b>Moyenne générale</div><div style="background:#d1fae5;color:#047857"><b>30/30</b>Crédits</div><div style="background:#ede9fe;color:#5b21b6"><b>5e</b>sur 58</div></div><div class="cd"><div class="tbl2 t3"><div><span>Matière</span><span>Coef.</span><span>Moyenne</span></div><div><span>Comptabilité générale</span><span>4</span><b>15,5</b></div><div><span>Mathématiques financières</span><span>3</span><b>14</b></div><div><span>Droit des affaires</span><span>2</span><b>13</b></div><div><span>Économie générale</span><span>3</span><b>12,5</b></div><div><span>Anglais des affaires</span><span>2</span><b>16</b></div><div><span>Informatique de gestion</span><span>2</span><b>15</b></div><div><span>Techniques d'expression</span><span>1</span><b>13,5</b></div></div></div><div class="save">Télécharger mon bulletin</div></div></div></div><div class="lay" data-p="3"><div class="app"><div class="atop"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><span class="yr">Parent</span><span class="sp">Institut Horizon Dakar<span class="av">OD</span></span></div><div class="pg"><h4>Bulletins</h4><div class="sub">Aminata Diallo · Licence 1 Gestion</div>
-<div class="doc"><div class="dh"><b>INSTITUT HORIZON DAKAR</b><span>Bulletin de notes · Semestre 1 · 2026-2027</span></div>
-<div class="nt" style="border:0;padding:0"><div><span>Comptabilité générale</span><b>15,5</b></div><div><span>Mathématiques financières</span><b>14</b></div><div><span>Droit des affaires</span><b>13</b></div><div><span>Économie générale</span><b>12,5</b></div><div><span>Anglais des affaires</span><b>16</b></div></div>
-<div class="dfoot"><span><b>Moyenne : 14,2 / 20</b><br>Mention : Bien · Rang : 5e / 58</span><span class="qr"></span></div><small>Document numéroté BUL-2026-00412 · vérifiable en ligne</small></div>
-<div class="save">Télécharger le bulletin (PDF)</div></div></div></div></div></div></div>
-        <div class="dev pho"><div class="scr"><div class="in"><div class="lay on" data-p="0"><div class="ph"><div class="sbar"><span>9:41</span><span>●●● 4G</span></div><div class="hdr"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><b style="font-size:15px">Messagerie</b><span class="av" style="margin-left:auto">MS</span></div><div class="bd2"><div class="hi"><b>4 nouveaux messages</b><span>Boîte de réception</span></div><div class="nx"><small>M. Ndiaye · 08:12</small><b>Remplacement jeudi</b>Je serai absent jeudi matin, voici le plan de cours.</div><div class="nx"><small>Parent de K. Fall · 07:45</small><b>Absence justifiée</b>Ma fille était malade, certificat en pièce jointe.</div><div class="nx"><small>Scolarité · hier</small><b>Bulletins L2 prêts</b>Les bulletins du S1 sont prêts à publier.</div></div><div class="nav2"><span class="">Accueil</span><span class="">Alertes</span><span class="on">Messages</span><span class="">Profil</span></div></div></div><div class="lay" data-p="1"><div class="ph"><div class="sbar"><span>9:41</span><span>●●● 4G</span></div><div class="hdr"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><b style="font-size:15px">Mon planning</b><span class="av" style="margin-left:auto">AN</span></div><div class="bd2"><div class="hi"><b>Lundi 16 novembre</b><span>4 cours aujourd'hui</span></div><div class="sch"><b>08:00</b><div class="nx" style="border-left:4px solid #1e4b7c"><b>Comptabilité générale</b>L1 Gestion · Salle 4</div></div><div class="sch"><b>10:30</b><div class="nx" style="border-left:4px solid #10b981"><b>TD Comptabilité</b>L1 Gestion · Salle 4</div></div><div class="sch"><b>14:00</b><div class="nx" style="border-left:4px solid #1e4b7c"><b>Analyse financière</b>L2 Compta. · Salle 7</div></div><div class="sch"><b>16:00</b><div class="nx" style="border-left:4px solid #ef4444"><b>Cours en direct</b>Master 1 · Zitun Live</div></div></div><div class="nav2"><span class="">Accueil</span><span class="on">Planning</span><span class="">Appel</span><span class="">Messages</span></div></div></div><div class="lay" data-p="2">
-          <div class="ph">
-            <div class="sbar"><span>9:41</span><span>●●● 4G</span></div>
-            <div class="hdr"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><b style="font-size:15px">Mon espace</b><span class="av" style="margin-left:auto">AD</span></div>
-            <div class="bd2">
-              <div class="hi"><b>Bonjour, Aminata</b><span>Licence 1 Gestion · Semestre 1</span></div>
-              <div class="ps"><div><b>14,2</b>Moyenne générale</div><div><b>2</b>Absences</div><div><b>1</b>Retard</div><div><b>18</b>Documents de cours</div></div>
-              <div class="nx"><small>Prochain cours · 10 h 30</small><b>Mathématiques financières</b>Salle 2 · M. Ndiaye</div>
-              <div class="nt"><div><span>Comptabilité générale</span><b>15,5</b></div><div><span>Droit des affaires</span><b>13</b></div><div><span>Anglais des affaires</span><b>16</b></div></div>
-              <div class="nx" style="display:flex;justify-content:space-between;align-items:center"><span>Scolarité<br><b style="font-size:14px">Échéance réglée</b></span><span style="background:#d1fae5;color:#047857;font-weight:600;padding:5px 10px;border-radius:99px;font-size:12px">À jour</span></div>
-            </div>
-            <div class="nav2"><span class="on">Accueil</span><span>Planning</span><span>Notes</span><span>Messages</span></div>
-          </div>
-</div><div class="lay" data-p="3"><div class="ph"><div class="sbar"><span>9:41</span><span>●●● 4G</span></div><div class="hdr"><svg class="s" viewBox="0 0 200 200"><use href="#sIcon"/></svg><b style="font-size:15px">Paiement scolarité</b><span class="av" style="margin-left:auto">OD</span></div><div class="bd2"><div class="hi"><b>Reste à payer : 150 000 F</b><span>Aminata · Licence 1 Gestion</span></div><div class="nt"><div><span>Inscription<br><small style="color:#64748b">Payée le 02/09</small></span><b style="color:#047857">Payé</b></div><div><span>Octobre<br><small style="color:#64748b">Payée le 05/10</small></span><b style="color:#047857">Payé</b></div><div><span>Novembre<br><small style="color:#64748b">Payée le 04/11</small></span><b style="color:#047857">Payé</b></div><div><span>Décembre<br><small style="color:#64748b">Échéance le 05/12</small></span><b style="color:#0f172a">75 000 F</b></div><div><span>Janvier<br><small style="color:#64748b">Échéance le 05/01</small></span><b style="color:#0f172a">75 000 F</b></div></div><div class="pay2"><span style="background:#1dc3f0">Payer avec Wave</span><span style="background:#ff7900">Orange Money</span></div></div><div class="nav2"><span class="">Suivi</span><span class="">Notes</span><span class="on">Paiement</span><span class="">Messages</span></div></div></div></div></div></div>
-      </div>
-    </div>
-    <p class="sample">Données fictives, à titre d'illustration.</p>
-  </div>
+<section id="ecosysteme">
+<h2>Les plateformes du groupe</h2>
+<div class="grid">
+<article class="card zitun">
+<div class="txt">
+<span class="pill ok">Disponible</span>
+<img class="logo" src="https://zitun.app/brand/zitun-logo-horizontal.svg" alt="Zitun">
+<h3>Gestion scolaire</h3>
+<p>Du primaire au supérieur : inscriptions, appel, notes et bulletins, examens, cours en direct, paiements et messagerie. Chaque profil a son espace.</p>
+<div class="roles"><span>Direction</span><span>Scolarité</span><span>Surveillance</span><span>Comptabilité</span><span>Professeurs</span><span>Apprenants</span><span>Parents</span></div>
+<div class="cta" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
+<a class="btn btn-navy" href="#contact" data-sujet="demo">Essayer la démo</a>
+<a class="btn" href="https://zitun.app" style="padding:14px 6px;color:var(--navy)">Se connecter →</a>
+</div>
+</div>
+<div class="mock" aria-hidden="true">
+<div class="dots"><i></i><i></i><i></i></div>
+<div class="tiles"><i style="background:#DBEAFE"></i><i style="background:#DCFCE7"></i><i style="background:#FEF3C7"></i></div>
+<div class="chart"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%;background:#0B2A5B"></i><i style="height:70%"></i></div>
+<div class="bar" style="width:70%"></div><div class="bar" style="width:50%"></div>
+</div>
+</article>
+<article class="card">
+<span class="pill soon" style="align-self:flex-start">En préparation</span>
+<h3>Gestion documentaire</h3>
+<p>Archiver, retrouver et partager les documents d'une organisation en toute sécurité.</p>
+<a class="more" href="#contact" data-sujet="documentaire">Être prévenu du lancement →</a>
+</article>
+<article class="card">
+<span class="pill soon" style="align-self:flex-start">En préparation</span>
+<h3>Gestion des organisations</h3>
+<p>Pour les associations, les entreprises et les administrations.</p>
+<a class="more" href="#contact" data-sujet="organisations">Être prévenu du lancement →</a>
+</article>
+</div>
 </section>
 
-<section class="band" id="solutions">
-  <div class="wrap">
-    <div class="intro">
-      <div>
-        <div class="kick"><div><span class="who">Notre solution</span><h2 style="margin-top:6px"><svg class="hlogo" xmlns="http://www.w3.org/2000/svg" viewBox="-10.7 14.43 319.6 109.82" role="img" aria-label="Zitun"><g transform="translate(-8.7 17.43) scale(0.46848)"><rect width="200" height="200" rx="44" fill="#0B2A5B"/><defs><clipPath id="zTopH"><rect x="0" y="0" width="200" height="62"/></clipPath></defs><g transform="translate(10 9.1) scale(0.9)"><path d="M52 42 H148 L52 158 H148" fill="none" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#zTopH)"><path d="M52 42 H148 L52 158 H148" fill="none" stroke="#93C5FD" stroke-width="36.6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><path d="M100.6 31.0Q100.6 27.0 103.44999999999999 24.349999999999994Q106.3 21.69999999999999 110.8 21.69999999999999Q115.2 21.69999999999999 118.05000000000001 24.349999999999994Q120.9 27.0 120.9 31.0Q120.9 34.89999999999999 118.05000000000001 37.55Q115.2 40.199999999999996 110.8 40.199999999999996Q106.3 40.199999999999996 103.44999999999999 37.55Q100.6 34.89999999999999 100.6 31.0ZM119.3 45.99999999999999V101.8H102.2V45.99999999999999Z M162.8 87.3V101.8H154.1Q144.8 101.8 139.60000000000002 97.25Q134.4 92.7 134.4 82.39999999999999V60.199999999999996H127.6V45.99999999999999H134.4V32.39999999999999H151.5V45.99999999999999H162.7V60.199999999999996H151.5V82.6Q151.5 85.1 152.7 86.19999999999999Q153.9 87.3 156.7 87.3Z M227.4 45.99999999999999V101.8H210.3V94.2Q207.7 97.89999999999999 203.25 100.14999999999999Q198.8 102.39999999999999 193.4 102.39999999999999Q187.0 102.39999999999999 182.1 99.55Q177.2 96.7 174.5 91.3Q171.79999999999998 85.89999999999999 171.79999999999998 78.6V45.99999999999999H188.8V76.3Q188.8 81.89999999999999 191.7 85.0Q194.6 88.1 199.5 88.1Q204.5 88.1 207.4 85.0Q210.3 81.89999999999999 210.3 76.3V45.99999999999999Z M295.2 69.19999999999999V101.8H278.2V71.5Q278.2 65.9 275.29999999999995 62.8Q272.4 59.699999999999996 267.5 59.699999999999996Q262.6 59.699999999999996 259.70000000000005 62.8Q256.8 65.9 256.8 71.5V101.8H239.7V45.99999999999999H256.8V53.39999999999999Q259.4 49.699999999999996 263.79999999999995 47.55Q268.2 45.39999999999999 273.7 45.39999999999999Q283.5 45.39999999999999 289.35 51.74999999999999Q295.2 58.099999999999994 295.2 69.19999999999999Z" fill="#0B2A5B"/></svg><span class="slogan" style="display:block;margin-top:8px;font-size:clamp(17px,1.8vw,22px);font-weight:600;color:var(--blue,#1D4ED8)">L’école qui grandit</span></h2></div></div>
-        <h3 style="font-size:clamp(20px,2.2vw,26px);color:var(--mute);font-weight:600">La plateforme de gestion scolaire</h3>
-      </div>
-      <p>Inscriptions, notes, bulletins, présences, cours en ligne, paiements, messagerie : Zitun remplace les cahiers, les fichiers Excel et les groupes WhatsApp par un seul espace sécurisé. Chacun y trouve ce dont il a besoin, depuis un ordinateur ou un téléphone.</p>
-    </div>
-    <div class="roles">
-      <article class="role"><span class="who">Pour</span><h3>L'administration</h3><ul><li>Équipe et droits : directeur, scolarité, surveillant et comptable, chacun avec les rubriques que le directeur lui attribue, double authentification obligatoire</li><li>Appels du jour cours par cours depuis l'emploi du temps : appel fait ou manquant, relance du professeur, correction d'un appel avec motif conservé</li><li>Un tableau de bord de pilotage : présences, encaissements et alertes</li><li>Configuration guidée au démarrage, même en cours d'année</li><li>Interface en français et en anglais (traduction anglaise en cours d'extension)</li><li>Discipline encadrée : signalements des professeurs validés par la direction, contestation possible par les familles</li><li>Inscriptions en ligne et dossiers des apprenants : classes en couleurs, recherche instantanée et aperçu de chaque apprenant (présence, scolarité, contacts)</li><li>Demandes sur les données personnelles reçues et suivies dans un espace dédié, avec l'échéance légale d'un mois</li><li>Rubrique Parents : chaque famille avec ses enfants, sa scolarité et leur présence, création du compte parent et message à une famille ou à toute une classe</li><li>Emploi du temps : conflits de salle et de professeur signalés, heures par matière, vue par classe, professeur ou salle, import Excel, vacances et jours fériés, changements notifiés aux familles, remplacements des professeurs absents (le cours passe dans le planning du remplaçant)</li><li>Gestion des salles : places, équipements, état et occupation heure par heure, liste importée dès la configuration, demandes de réservation des apprenants à accepter ou refuser (refus automatique si la salle est occupée)</li><li>Classes et suivi des professeurs : heures du mois, appels et cahier de texte, avis des apprenants, relance des retards en un clic</li><li>Relation entreprise : entreprises partenaires, suivi des stages étape par étape, évaluation du stagiaire envoyée au tuteur, offres et candidatures</li><li>Alumni : annuaire des diplômés, parcours, mentorat et enquête d'insertion par lien</li><li>Calendrier des examens : salles et places, surveillants, sujets déposés, alertes de chevauchement, convocations avec code, liste d'émargement, tiers-temps et rattrapage</li><li>Résultats et jury : taux de réussite par classe, cas limites et points de jury tracés, harmonisation des notes, procès-verbal et relevés officiels en lot</li><li>Notes et bulletins : parcours de chaque classe, avancement de la saisie, validation ou renvoi au professeur (contrôle continu et examens), relances, date limite de saisie, accusés de lecture des bulletins et demandes des apprenants (contestations, consultations de copie)</li><li>Conseil de classe : fiche par apprenant, décisions, appréciation générale, commentaires internes, vue projetée, procès-verbal et publication des bulletins aux familles</li><li>Examens LMD, délibérations et relevés</li><li>Documents officiels numérotés</li><li>Suivi des paiements et relances</li><li>Messagerie interne : un message à plusieurs destinataires choisis par rôle, avec pièces jointes</li></ul></article>
-      <article class="role"><span class="who">Pour</span><h3>Les professeurs</h3><ul><li>Appel du cours en cours ouvert automatiquement depuis l'emploi du temps, bouton « Tous présents », fonctionne sans réseau</li><li>Mes examens : surveillances et émargement, dépôt des sujets, correction des copies anonymes, statistiques de l'épreuve et consultations de copie</li><li>Carnet de notes : moyenne et tendance de chaque apprenant, statistiques de la classe, devoirs en ligne comptés sans ressaisie, soumission à l'administration</li><li>Appréciations du semestre avec phrases rapides et suggestion IA, réponses aux demandes de vérification de note</li><li>Mon planning : le cours en cours avec l'appel, le cahier de texte et le live en un geste, absences et échanges de créneau signalés à l'école</li><li>Un tableau de bord du jour : cours, appel et copies à corriger</li><li>Appel numérique en quelques secondes</li><li>Saisie des notes et cahier de texte</li><li>Cours en direct avec Zitun Live : tableau blanc, salle d'attente et enregistrement</li><li>Quiz créés avec l'aide de l'IA</li><li>Messagerie avec réponse rapide et tri « importants d'abord »</li><li>Canaux de cours par matière : supports rangés par chapitre, publication par simple glisser-déposer</li></ul></article>
-      <article class="role"><span class="who">Pour</span><h3>Les apprenants</h3><ul><li>Journée cours par cours avec sa présence, absences à justifier avec photo du certificat</li><li>Mes examens : convocation avec place et code, ajout à l'agenda, résultats par UE, crédits du parcours, relevés officiels et consultation de copie</li><li>Mes notes : moyenne comparée à la classe, progression, simulateur de la note à obtenir et demande de vérification d'une note</li><li>Réservation d'une salle pour réviser, seul ou en groupe : les salles libres sont indiquées et l'école répond par notification</li><li>Emploi du temps du jour : cours en cours, salle, devoirs à rendre, changements et examens à venir, ajout à l'agenda du téléphone</li><li>Relation entreprise : offres de stage et d'alternance de sa classe, candidature en ligne avec CV, suivi de son stage, dépôt du rapport et contact d'anciens mentors</li><li>Sur téléphone : présence signée dès l'accueil et devoir rendu en photo en trois gestes</li><li>Un tableau de bord du jour : cours, devoirs, notes et échéances</li><li>Emploi du temps et présences</li><li>Notes et bulletins en temps réel</li><li>Cours en direct avec Zitun Live : réactions, test du micro et rappel dans l'agenda</li><li>Discussions de classe : messages, vocaux, documents et photos</li><li>Canaux de cours : supports de chaque matière par chapitre, nouveautés signalées</li><li>Demandes de documents en ligne</li><li>Copie de ses données personnelles et demandes à l'école depuis les Paramètres</li></ul></article>
-      <article class="role"><span class="who">Pour</span><h3>Les parents</h3><ul><li>Absences : avis à chaque cours manqué et justificatif en deux étapes avec photo</li><li>Examens et résultats : présence à chaque épreuve, calendrier, décision du jury et relevés</li><li>Bulletins publiés après le conseil de classe : moyenne, rang, appréciations, PDF, accusé de lecture et comparaison des semestres</li><li>La journée de l'enfant : présence du jour, cours, changements d'emploi du temps et examens à venir</li><li>Un tableau de bord : notes, absences, échéances et journée de l'enfant</li><li>Paiement de la scolarité en ligne</li><li>Messages directs avec l'école</li><li>Notifications sur le téléphone</li><li>Copie de ses données personnelles et demandes à l'école depuis les Paramètres</li></ul></article>
-    </div>
-  </div>
+<div class="socle" id="socle">
+<h2>Un socle commun à toutes nos plateformes</h2>
+<p>Ce qui est vrai pour Zitun le sera pour chaque nouvelle plateforme du groupe.</p>
+<div class="grid">
+<div class="item"><b>Sécurité</b><p>Accès par profil, données de chaque client séparées, double authentification pour les équipes.</p></div>
+<div class="item"><b>Mobile</b><p>Installable sur le téléphone, utilisable avec une connexion faible.</p></div>
+<div class="item"><b>Simplicité</b><p>Des écrans clairs, compris sans longue formation.</p></div>
+<div class="item"><b>Accompagnement</b><p>Une seule équipe à joindre, quelle que soit la plateforme.</p></div>
+</div>
+</div>
+
+<section class="contact" id="contact">
+<div class="intro">
+<h2>Commençons par une plateforme</h2>
+<p>Demandez votre accès à la démo de Zitun : vous recevez aussitôt par e-mail un lien vers un établissement fictif rempli comme en pleine année, avec un accès en un clic à chaque profil.</p>
+<p>Un projet pour une prochaine plateforme, ou une simple question ? Choisissez le sujet correspondant.</p>
+<p style="font-weight:600;color:var(--navy)"><a href="mailto:contact@2ras-academy.com">contact@2ras-academy.com</a></p>
+</div>
+<form id="f" novalidate>
+<label>Nom et prénom<input id="nom" autocomplete="name" required></label>
+<label>Établissement ou organisation<input id="etab" autocomplete="organization" required></label>
+<label>E-mail<input id="mail" type="email" autocomplete="email" required></label>
+<label>Téléphone<input id="tel" type="tel" autocomplete="tel"></label>
+<label class="full">Sujet<select id="sujet">
+<option value="demo">Zitun — recevoir mon accès à la démo</option>
+<option value="documentaire">Gestion documentaire — être prévenu du lancement</option>
+<option value="organisations">Gestion des organisations — être prévenu du lancement</option>
+<option value="autre">Autre question</option>
+</select></label>
+<label class="full" id="typeWrap">Format de votre établissement<select id="type">
+<option value="primaire">École primaire</option>
+<option value="secondaire" selected>Collège / Lycée</option>
+<option value="superieur">Supérieur / école de commerce</option>
+<option value="groupe">Groupe scolaire (tous les niveaux)</option>
+</select></label>
+<label class="hp" aria-hidden="true">Site web<input id="website" tabindex="-1" autocomplete="off"></label>
+<label class="full">Votre message<textarea id="txt" rows="3"></textarea></label>
+<p id="err" class="full">Merci d'indiquer votre nom, votre établissement ou organisation et un e-mail valide.</p>
+<button id="send" class="btn btn-accent full" type="submit">Recevoir mon accès à la démo</button>
+<p id="ok" class="full" role="status"></p>
+<p class="note full">Données de la démo fictives, remises à neuf chaque jour. Vos coordonnées servent uniquement à vous répondre.</p>
+</form>
 </section>
 
-<section class="band hl">
-  <div class="wrap">
-    <h2>Ce qui fait la différence</h2>
-    <div class="hls">
-      <article class="h">
-        <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="70" y="14" width="160" height="100" rx="6" fill="#fff"/><rect x="86" y="28" width="80" height="8" rx="3" fill="#0B2A5B"/><rect x="86" y="44" width="112" height="5" rx="2" fill="#c8d5ee"/><rect x="86" y="55" width="96" height="5" rx="2" fill="#c8d5ee"/><rect x="86" y="66" width="104" height="5" rx="2" fill="#c8d5ee"/><g transform="translate(182 70)" fill="#0B2A5B"><rect width="34" height="34" fill="#fff" stroke="#0B2A5B" stroke-width="2"/><rect x="4" y="4" width="9" height="9"/><rect x="21" y="4" width="9" height="9"/><rect x="4" y="21" width="9" height="9"/><rect x="17" y="17" width="5" height="5"/><rect x="24" y="24" width="6" height="6"/></g><circle cx="120" cy="96" r="10" fill="#93C5FD"/></svg>
-        <h3>Des documents officiels vérifiables</h3>
-        <p>Bulletins, relevés et attestations sont numérotés et portent un code de vérification. N'importe qui peut contrôler en ligne qu'un document est authentique.</p>
-      </article>
-      <article class="h">
-        <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="14" width="220" height="96" rx="8" fill="#123a78"/><rect x="52" y="24" width="126" height="76" rx="6" fill="#1D4ED8"/><circle cx="115" cy="54" r="14" fill="#93C5FD"/><path d="M90 96c4-16 16-22 25-22s21 6 25 22z" fill="#93C5FD"/><g fill="#2c5bb0"><rect x="186" y="24" width="64" height="22" rx="4"/><rect x="186" y="51" width="64" height="22" rx="4"/><rect x="186" y="78" width="64" height="22" rx="4"/></g><circle cx="244" cy="20" r="6" fill="#ef4444"/></svg>
-        <h3>Des cours en direct intégrés</h3>
-        <p>Avec Zitun Live, le professeur fait cours en vidéo à sa classe, gère la salle d'attente et la parole. La présence des apprenants est notée automatiquement.</p>
-      </article>
-      <article class="h">
-        <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="118" y="8" width="64" height="110" rx="12" fill="#fff"/><rect x="126" y="20" width="48" height="10" rx="3" fill="#0B2A5B"/><rect x="126" y="38" width="48" height="24" rx="5" fill="#eaf1ff"/><text x="150" y="55" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#0B2A5B">75 000 F</text><rect x="126" y="72" width="48" height="12" rx="4" fill="#1D4ED8"/><rect x="126" y="90" width="48" height="12" rx="4" fill="#93C5FD"/><circle cx="70" cy="62" r="22" fill="#123a78"/><path d="M60 62l7 7 14-15" stroke="#93C5FD" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Des paiements simples et sûrs</h3>
-        <p>Les familles règlent la scolarité en ligne. Un paiement n'est enregistré qu'après confirmation par le prestataire, et l'école suit tout en temps réel.</p>
-      </article>
-    </div>
-    <div class="cta">
-      <a class="btn b-blue" href="#contact">Essayer la démo de Zitun</a>
-      <a class="btn" style="box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)" href="https://zitun.app">Se connecter à Zitun</a>
-      <small>Vous êtes déjà client ? Connectez-vous avec vos identifiants.</small>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="a-propos">
-  <div class="wrap about">
-    <div>
-      <h2>2RAS Groupe, éditeur de plateformes</h2>
-      <p>Nous concevons des outils numériques pensés pour la réalité du terrain : des connexions parfois lentes, des téléphones plus que des ordinateurs, des équipes qui n'ont pas de temps à perdre.</p>
-      <p>Zitun est notre première plateforme. D'autres solutions, pour la gestion documentaire et les organisations, viendront la rejoindre.</p>
-    </div>
-    <div class="vals">
-      <div class="v"><b>1</b><div><h3>Simple à utiliser</h3><p>Chaque écran est conçu pour être compris sans formation longue.</p></div></div>
-      <div class="v"><b>2</b><div><h3>Sécurisé par conception</h3><p>Chaque utilisateur ne voit que ce qui le concerne, et les données de chaque établissement restent séparées. Chacun peut télécharger ses données et exercer ses droits prévus par la loi sénégalaise n° 2008-12.</p></div></div>
-      <div class="v"><b>3</b><div><h3>Pensé pour le mobile</h3><p>Nos plateformes s'installent sur le téléphone et gardent le travail en cours même sans connexion.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="wrap cgrid">
-    <div>
-      <h2>Essayez Zitun dès maintenant</h2>
-      <p class="lead">Remplissez le formulaire : vous recevez aussitôt par e-mail un lien vers une démonstration complète de Zitun, dans un établissement fictif rempli comme en pleine année scolaire. Vous y entrez en un clic avec chaque profil : directeur, scolarité, surveillant, comptable, professeur, apprenant et parent.</p>
-      <p class="lead" style="font-size:15px">Toutes les données sont fictives et remises à neuf chaque jour. Nous restons disponibles pour en parler avec vous.</p>
-      <div class="coords">
-        <span>Écrivez-nous : <a href="mailto:contact@2ras-academy.com">contact@2ras-academy.com</a></span>
-      </div>
-    </div>
-    <form id="f" novalidate>
-      <label>Nom et prénom<input id="nom" name="nom" autocomplete="name" required></label>
-      <label>Établissement<input id="etab" name="etab" autocomplete="organization" required></label>
-      <label>Email<input id="mail" name="mail" type="email" autocomplete="email" required></label>
-      <label>Téléphone<input id="tel" name="tel" type="tel" autocomplete="tel"></label>
-      <label class="full">Format de votre établissement
-        <select id="type" name="type">
-          <option value="primaire">École primaire</option>
-          <option value="secondaire" selected>Collège / Lycée</option>
-          <option value="superieur">Supérieur / école de commerce</option>
-          <option value="groupe">Groupe scolaire (tous les niveaux)</option>
-        </select>
-      </label>
-      <label class="hp" aria-hidden="true" style="position:absolute;left:-5000px">Site web<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="full">Votre message<textarea id="txt" name="txt" placeholder="Nombre d'apprenants, besoins principaux, questions…"></textarea></label>
-      <p class="err" id="err">Merci d'indiquer votre nom, votre établissement et un email valide.</p>
-      <button class="btn b-blue" type="submit" id="send">Recevoir mon accès à la démo</button>
-      <p class="msg" id="ok"></p>
-    </form>
-  </div>
-</section>
-</main>
-
-<footer class="band" style="padding-block:28px">
-  <div class="wrap">
-    <span class="brand">2RAS <span>Groupe</span></span>
-    <span>© 2026 2RAS Groupe. Tous droits réservés.</span>
-    <nav aria-label="Liens de pied de page"><a href="#solutions">Zitun</a><a href="https://zitun.app/mentions-legales">Mentions légales</a><a href="https://zitun.app/confidentialite">Confidentialité</a><a href="#contact">Contact</a></nav>
-  </div>
+<footer>
+<span>© 2026 2RAS Groupe</span>
+<nav aria-label="Liens de pied de page"><a href="https://zitun.app">Zitun</a><a href="https://zitun.app/mentions-legales">Mentions légales</a><a href="https://zitun.app/confidentialite">Confidentialité</a><a href="#contact">Contact</a></nav>
 </footer>
+</div>
 
 <script>
 {
-  const stg=document.getElementById('stage'),cmp=document.getElementById('comp');
-  const fit=()=>{const s=stg.clientWidth/1400;cmp.style.transform='scale('+s+')';stg.style.height=(860*s)+'px'};
-  const ro=new ResizeObserver(fit);ro.observe(stg);fit();
-
-  const tabsEl=[...document.querySelectorAll('.tabs button')],lays=[...document.querySelectorAll('.lay')],capsEl=[...document.querySelectorAll('.cap')];
-  const hero=document.querySelector('.hero');
-  let cur=0,timer=null;const DUR=6000;
-  const still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const show=(k)=>{cur=k;tabsEl.forEach(b=>{const on=+b.dataset.p===k;b.setAttribute('aria-selected',on);const i=b.querySelector('i');i.style.animation='none';void i.offsetWidth;i.style.animation='';});lays.forEach(l=>l.classList.toggle('on',+l.dataset.p===k));capsEl.forEach(c=>c.classList.toggle('on',+c.dataset.p===k));};
-  const play=()=>{clearInterval(timer);if(still)return;timer=setInterval(()=>{if(!hero.classList.contains('paused'))show((cur+1)%tabsEl.length)},DUR);};
-  tabsEl.forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.p);play();}));
-  document.querySelector('.tabs').addEventListener('keydown',(e)=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=(cur+(e.key==='ArrowRight'?1:tabsEl.length-1))%tabsEl.length;show(k);tabsEl[k].focus();play();}});
-  stg.addEventListener('mouseenter',()=>hero.classList.add('paused'));stg.addEventListener('mouseleave',()=>hero.classList.remove('paused'));
-  if(still)document.documentElement.style.setProperty('--dur','0s');
-  show(0);play();
-
-  const f = document.getElementById('f');
-  const ok = document.getElementById('ok');
-  const err = document.getElementById('err');
+  const $ = (id) => document.getElementById(id);
+  const f = $('f'), ok = $('ok'), err = $('err'), btn = $('send'), sujet = $('sujet');
+  const LABELS = { demo: 'Recevoir mon accès à la démo', documentaire: 'Envoyer ma demande', organisations: 'Envoyer ma demande', autre: 'Envoyer ma question' };
+  const TITRES = { documentaire: 'Gestion documentaire — être prévenu du lancement', organisations: 'Gestion des organisations — être prévenu du lancement', autre: 'Question' };
+  const sync = () => { const d = sujet.value === 'demo'; $('typeWrap').style.display = d ? '' : 'none'; btn.textContent = LABELS[sujet.value]; };
+  sujet.addEventListener('change', sync); sync();
+  document.querySelectorAll('[data-sujet]').forEach((a) => a.addEventListener('click', () => { sujet.value = a.dataset.sujet; sync(); }));
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const v = (id) => document.getElementById(id).value.trim();
+    const v = (id) => $(id).value.trim();
     const valid = v('nom').length > 1 && v('etab').length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('mail'));
     err.style.display = valid ? 'none' : 'block';
     if (!valid) return;
-    const btn = document.getElementById('send');
-    btn.disabled = true; btn.textContent = 'Envoi…';
     ok.classList.remove('show');
+    if (sujet.value !== 'demo') {
+      // Pas encore de formulaire en ligne pour ces sujets : le message s'ouvre dans la messagerie de la personne.
+      const body = `${v('txt')}\n\n${v('nom')} — ${v('etab')}\n${v('mail')}${v('tel') ? ' — ' + v('tel') : ''}`;
+      location.href = 'mailto:contact@2ras-academy.com?subject=' + encodeURIComponent('[2RAS Groupe] ' + TITRES[sujet.value]) + '&body=' + encodeURIComponent(body);
+      ok.textContent = 'Votre messagerie s\'ouvre avec le message prêt à envoyer. Si rien ne s\'ouvre, écrivez-nous à contact@2ras-academy.com.';
+      ok.classList.add('show');
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Envoi…';
     try {
       const r = await fetch('https://zitun.app/api/public/demo/request', {
         method: 'POST', headers: { 'content-type': 'application/json' },
@@ -488,12 +235,12 @@ footer a{color:#cfdaf0;text-decoration:none}footer a:hover{text-decoration:under
         ? 'Votre demande est enregistrée, mais l\'e-mail n\'a pas pu partir. Écrivez-nous à contact@2ras-academy.com et nous vous envoyons le lien.'
         : 'C\'est envoyé ! Ouvrez l\'e-mail que vous venez de recevoir à ' + v('mail') + ' et cliquez sur « Ouvrir la démonstration ». Pensez à regarder dans les courriers indésirables.';
       ok.classList.add('show');
-      f.reset();
+      f.reset(); sync();
     } catch (x) {
       ok.textContent = x.message + ' Vous pouvez aussi nous écrire à contact@2ras-academy.com.';
       ok.classList.add('show');
     } finally {
-      btn.disabled = false; btn.textContent = 'Recevoir mon accès à la démo';
+      btn.disabled = false; btn.textContent = LABELS[sujet.value];
     }
   });
 }
