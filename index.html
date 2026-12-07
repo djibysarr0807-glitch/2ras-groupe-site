@@ -244,7 +244,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--muted)}
   const $ = (id) => document.getElementById(id);
   const f = $('f'), ok = $('ok'), err = $('err'), btn = $('send'), sujet = $('sujet');
   const LABELS = { demo: 'Recevoir mon accès à la démo', documentaire: 'Envoyer ma demande', organisations: 'Envoyer ma demande', autre: 'Envoyer ma question' };
-  const TITRES = { documentaire: 'Gestion documentaire — être prévenu du lancement', organisations: 'Gestion des organisations — être prévenu du lancement', autre: 'Question' };
   const sync = () => { const d = sujet.value === 'demo'; $('typeWrap').style.display = d ? '' : 'none'; btn.textContent = LABELS[sujet.value]; };
   sujet.addEventListener('change', sync); sync();
   document.querySelectorAll('[data-sujet]').forEach((a) => a.addEventListener('click', () => { sujet.value = a.dataset.sujet; sync(); }));
@@ -252,15 +251,30 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--muted)}
     e.preventDefault();
     const v = (id) => $(id).value.trim();
     const valid = v('nom').length > 1 && v('etab').length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('mail'));
+    err.textContent = 'Merci d\'indiquer votre nom, votre établissement ou organisation et un e-mail valide.';
     err.style.display = valid ? 'none' : 'block';
     if (!valid) return;
     ok.classList.remove('show');
     if (sujet.value !== 'demo') {
-      // Pas encore de formulaire en ligne pour ces sujets : le message s'ouvre dans la messagerie de la personne.
-      const body = `${v('txt')}\n\n${v('nom')} — ${v('etab')}\n${v('mail')}${v('tel') ? ' — ' + v('tel') : ''}`;
-      location.href = 'mailto:contact@2ras-academy.com?subject=' + encodeURIComponent('[2RAS Groupe] ' + TITRES[sujet.value]) + '&body=' + encodeURIComponent(body);
-      ok.textContent = 'Votre messagerie s\'ouvre avec le message prêt à envoyer. Si rien ne s\'ouvre, écrivez-nous à contact@2ras-academy.com.';
-      ok.classList.add('show');
+      // Autres sujets : le message arrive dans la messagerie de l'équipe 2RAS Groupe (et à contact@2ras-academy.com).
+      if (v('txt').length < 2) { err.textContent = 'Merci d\'écrire votre message.'; err.style.display = 'block'; return; }
+      btn.disabled = true; btn.textContent = 'Envoi…';
+      try {
+        const r = await fetch('https://zitun.app/api/public/contact', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ full_name: v('nom'), organisation: v('etab'), email: v('mail'), phone: v('tel'), topic: sujet.value, message: v('txt'), website: v('website') }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || 'Envoi impossible pour le moment.');
+        ok.textContent = 'Merci, votre message est bien arrivé. Nous vous répondons par e-mail à ' + v('mail') + '.';
+        ok.classList.add('show');
+        f.reset(); sync();
+      } catch (x) {
+        ok.textContent = x.message + ' Vous pouvez aussi nous écrire à contact@2ras-academy.com.';
+        ok.classList.add('show');
+      } finally {
+        btn.disabled = false; btn.textContent = LABELS[sujet.value];
+      }
       return;
     }
     btn.disabled = true; btn.textContent = 'Envoi…';
