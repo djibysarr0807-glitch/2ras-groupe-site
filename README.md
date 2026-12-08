@@ -1,4 +1,4 @@
-# Site de 2RAS Groupe
+# Site de 2RAS TECH
 
 Site vitrine publié sur https://groupe.2ras-academy.com (GitHub Pages). 2ras-academy.com reste branché sur Zitun (domaine géré par Lovable).
 
