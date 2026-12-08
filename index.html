@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2RAS TECH — éditeur de plateformes numériques</title>
-<meta name="description" content="2RAS TECH réunit des plateformes numériques pour l'éducation et les organisations. Première plateforme : Zitun, la gestion scolaire.">
+<meta name="description" content="2RAS TECH réunit des plateformes numériques : Zitun pour la gestion scolaire, et bientôt YORO pour la gestion documentaire et PENDA pour la comptabilité.">
 <script>
 /* Site de 2RAS TECH (groupe.2ras-academy.com). Par sécurité, une adresse autre que l'accueil
    ouvre la même page sur zitun.app. */
@@ -13,7 +13,7 @@ if(p!=='/'&&p!=='/index.html'){location.replace('https://zitun.app'+p+location.s
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2A5B'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3E2R%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="2RAS TECH — éditeur de plateformes numériques">
-<meta property="og:description" content="Un écosystème de plateformes pour l'éducation et les organisations.">
+<meta property="og:description" content="Zitun, YORO, PENDA : un écosystème de plateformes pour l'éducation, les documents et la comptabilité.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -121,7 +121,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--muted)}
 <header class="hero" id="accueil">
 <div>
 <h1>Un écosystème de plateformes, un seul partenaire.</h1>
-<p>2RAS TECH réunit sous une même signature des logiciels métiers pour l'éducation et les organisations. Commencez par une plateforme, ajoutez les autres quand vous en avez besoin.</p>
+<p>2RAS TECH réunit sous une même signature des logiciels métiers pour l'éducation, la gestion des documents et la comptabilité. Commencez par une plateforme, ajoutez les autres quand vous en avez besoin.</p>
 <div class="cta">
 <a class="btn btn-accent" href="#ecosysteme">Voir les plateformes</a>
 <a class="btn btn-white" href="#contact">Prendre contact</a>
@@ -129,9 +129,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--muted)}
 </div>
 <div class="hub" aria-hidden="true" style="display:none">
 <div class="t" style="grid-column:2;grid-row:1"><img src="https://zitun.app/brand/zitun-logo-horizontal.svg" alt="" style="max-width:100%;height:34px"></div>
-<div class="d" style="grid-column:1;grid-row:2">Gestion documentaire<br>bientôt</div>
+<div class="d" style="grid-column:1;grid-row:2">YORO · documents<br>bientôt</div>
 <div class="c" style="grid-column:2;grid-row:2">2RAS<span>TECH</span></div>
-<div class="d" style="grid-column:3;grid-row:2">Organisations<br>bientôt</div>
+<div class="d" style="grid-column:3;grid-row:2">PENDA · comptabilité<br>bientôt</div>
 <div class="a" style="grid-column:2;grid-row:3">Votre prochain projet</div>
 </div>
 </header>
@@ -162,15 +162,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--muted)}
 </div>
 </article>
 <article class="card">
-<span class="pill soon" style="align-self:flex-start">En préparation</span>
-<h3>Gestion documentaire</h3>
-<p>Archiver, retrouver et partager les documents d'une organisation en toute sécurité.</p>
+<span class="pill soon" style="align-self:flex-start">Bientôt disponible</span>
+<h3>YORO</h3>
+<p style="font-weight:600;color:var(--navy);margin-top:-6px">Gestion électronique des documents (GED)</p>
+<p>Déposer, classer et retrouver les documents comptables et administratifs de plusieurs sociétés, avec les tâches à valider et les échéances à suivre.</p>
 <a class="more" href="#contact" data-sujet="documentaire">Être prévenu du lancement →</a>
 </article>
 <article class="card">
-<span class="pill soon" style="align-self:flex-start">En préparation</span>
-<h3>Gestion des organisations</h3>
-<p>Pour les associations, les entreprises et les administrations.</p>
+<span class="pill soon" style="align-self:flex-start">Bientôt disponible</span>
+<h3>PENDA</h3>
+<p style="font-weight:600;color:var(--navy);margin-top:-6px">Comptabilité</p>
+<p>Saisir les factures, passer les écritures, suivre les tiers et la trésorerie, seul ou avec votre comptable.</p>
 <a class="more" href="#contact" data-sujet="organisations">Être prévenu du lancement →</a>
 </article>
 </div>
@@ -201,8 +203,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--muted)}
 <label>Téléphone<input id="tel" type="tel" autocomplete="tel"></label>
 <label class="full">Sujet<select id="sujet">
 <option value="demo">Zitun — recevoir mon accès à la démo</option>
-<option value="documentaire">Gestion documentaire — être prévenu du lancement</option>
-<option value="organisations">Gestion des organisations — être prévenu du lancement</option>
+<option value="documentaire">YORO (gestion documentaire) — être prévenu du lancement</option>
+<option value="organisations">PENDA (comptabilité) — être prévenu du lancement</option>
 <option value="autre">Autre question</option>
 </select></label>
 <label class="full" id="typeWrap">Format de votre établissement<select id="type">
@@ -227,10 +229,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--muted)}
 </div>
 
 <script>
-/* Fond du haut de page : trois illustrations Full HD (éducation, documents, organisations) en fondu enchaîné. */
+/* Fond du haut de page : trois illustrations Full HD (éducation, documents, comptabilité) en fondu enchaîné. */
 {
   const slides = document.querySelectorAll('.slide'), dots = document.querySelectorAll('.caption i'), cap = document.getElementById('capTxt');
-  const labels = ['Éducation · Zitun', 'Gestion documentaire · bientôt', 'Organisations · bientôt'];
+  const labels = ['Éducation · Zitun', 'Documents · YORO, bientôt', 'Comptabilité · PENDA, bientôt'];
   let k = 0;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
     slides[k].classList.remove('on'); dots[k].classList.remove('on');
