@@ -170,7 +170,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-left:auto}footer a{color:
 <h2>Commençons par une plateforme</h2>
 <p>Demandez votre accès à la démo de Zitun : vous recevez aussitôt par e-mail un lien vers un établissement fictif rempli comme en pleine année, avec un accès en un clic à chaque profil.</p>
 <p>Une autre question ? Choisissez « Autre question » et écrivez-nous.</p>
-<p><a href="mailto:contact@2ras-academy.com">contact@2ras-academy.com</a></p>
+<p><a href="mailto:contact@2rastech.com">contact@2rastech.com</a></p>
 </div>
 <form id="f" novalidate>
 <label>Nom et prénom<input id="nom" autocomplete="name" required></label>
@@ -234,7 +234,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-left:auto}footer a{color:
     if (!valid) return;
     ok.classList.remove('show');
     if (sujet.value !== 'demo') {
-      // Autres sujets : le message arrive dans la messagerie de l'équipe 2RAS TECH (et à contact@2ras-academy.com).
+      // Autres sujets : le message arrive dans la messagerie de l'équipe 2RAS TECH (et à contact@2rastech.com).
       if (v('txt').length < 2) { err.textContent = 'Merci d\'écrire votre message.'; err.style.display = 'block'; return; }
       btn.disabled = true; btn.textContent = 'Envoi…';
       try {
@@ -248,7 +248,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-left:auto}footer a{color:
         ok.classList.add('show');
         f.reset(); sync();
       } catch (x) {
-        ok.textContent = x.message + ' Vous pouvez aussi nous écrire à contact@2ras-academy.com.';
+        ok.textContent = x.message + ' Vous pouvez aussi nous écrire à contact@2rastech.com.';
         ok.classList.add('show');
       } finally {
         btn.disabled = false; btn.textContent = LABELS[sujet.value];
@@ -264,12 +264,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-left:auto}footer a{color:
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || 'Envoi impossible pour le moment.');
       ok.textContent = j.sent === false
-        ? 'Votre demande est enregistrée, mais l\'e-mail n\'a pas pu partir. Écrivez-nous à contact@2ras-academy.com et nous vous envoyons le lien.'
+        ? 'Votre demande est enregistrée, mais l\'e-mail n\'a pas pu partir. Écrivez-nous à contact@2rastech.com et nous vous envoyons le lien.'
         : 'C\'est envoyé ! Ouvrez l\'e-mail que vous venez de recevoir à ' + v('mail') + ' et cliquez sur « Ouvrir la démonstration ». Pensez à regarder dans les courriers indésirables.';
       ok.classList.add('show');
       f.reset(); sync();
     } catch (x) {
-      ok.textContent = x.message + ' Vous pouvez aussi nous écrire à contact@2ras-academy.com.';
+      ok.textContent = x.message + ' Vous pouvez aussi nous écrire à contact@2rastech.com.';
       ok.classList.add('show');
     } finally {
       btn.disabled = false; btn.textContent = LABELS[sujet.value];
