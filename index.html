@@ -409,13 +409,13 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:14px;color:var
     if (!valid) return;
     ok.classList.remove('show');
     if (sujet.value !== 'demo') {
-      // PENDA : lien de démo immédiat (serveur PENDA) + avis à l'équipe 2RAS TECH (messagerie et contact@2rastech.com).
-      // Autre question : le message arrive dans la messagerie de l'équipe.
+      // PENDA : tout passe par le serveur PENDA (lien de démo, e-mail au visiteur, alerte à contact@2rastech.com).
+      // Autre question : le message arrive dans la messagerie de l'équipe (Zitun).
       const isP = sujet.value === 'penda';
       if (!isP && v('txt').length < 2) { err.textContent = 'Merci d\'écrire votre message.'; err.style.display = 'block'; return; }
       const notify = (message) => fetch('https://zitun.app/api/public/contact', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ full_name: v('nom'), organisation: v('etab'), email: v('mail'), phone: v('tel'), topic: isP ? 'organisations' : 'autre', message, website: v('website') }),
+        body: JSON.stringify({ full_name: v('nom'), organisation: v('etab'), email: v('mail'), phone: v('tel'), topic: 'autre', message, website: v('website') }),
       }).then((r) => r.json().catch(() => ({})).then((j) => { if (!r.ok || !j.ok) throw new Error(j.error || 'Envoi impossible pour le moment.'); }));
       btn.disabled = true; btn.textContent = 'Envoi…';
       try {
@@ -427,8 +427,6 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:14px;color:var
           const j = await r.json().catch(() => ({}));
           if (!r.ok || !j.ok) throw new Error(j.error || 'Démo indisponible pour le moment.');
           if (!j.link) { ok.textContent = j.message || 'Merci, votre demande est bien arrivée.'; ok.classList.add('show'); return; }
-          // L'équipe est prévenue ; un échec ici ne bloque pas l'accès du visiteur.
-          notify('Demande de démo PENDA (lien envoyé automatiquement)\nProfil : ' + v('profil') + '\nIntéressé par : ' + v('interet') + '\nPoints de vente : ' + v('pdv') + (v('txt') ? '\n\n' + v('txt') : '')).catch(() => {});
           ok.replaceChildren();
           const p1 = document.createElement('p'); p1.style.margin = '0 0 10px';
           p1.textContent = 'Votre démo PENDA est prête. Gardez ce lien : il fonctionne jusqu\'au ' + (j.expiresOn || '') + '.';
@@ -438,16 +436,12 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:14px;color:var
           p2.textContent = j.link;
           ok.append(p1, a, p2);
           ok.classList.add('show');
-          // Copie par e-mail (envoyée par la messagerie de Zitun) : sans effet sur l'accès si elle échoue.
-          const token = (j.link.split('t=')[1] || '').slice(0, 48);
-          const mail = v('mail');
-          fetch('https://zitun.app/api/public/penda-demo-mail', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) })
-            .then((r) => r.json()).then((m) => {
-              if (!m || !m.ok) return;
-              const p3 = document.createElement('p'); p3.style.margin = '8px 0 0'; p3.style.fontSize = '13px';
-              p3.textContent = 'Nous vous l\'avons aussi envoyé par e-mail à ' + mail + '.';
-              ok.append(p3);
-            }).catch(() => {});
+          // Copie par e-mail : envoyée par PENDA (noreply@penda.space).
+          if (j.mailed) {
+            const p3 = document.createElement('p'); p3.style.margin = '8px 0 0'; p3.style.fontSize = '13px';
+            p3.textContent = 'Nous vous l\'avons aussi envoyé par e-mail à ' + v('mail') + '.';
+            ok.append(p3);
+          }
           try { localStorage.setItem('penda-demo-link', j.link); } catch (_) { /* navigation privée */ }
         } else {
           await notify(v('txt'));
