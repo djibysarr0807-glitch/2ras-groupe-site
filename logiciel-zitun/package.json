@@ -1,0 +1,89 @@
+{
+  "name": "zitun",
+  "productName": "Zitun",
+  "version": "1.0.0",
+  "description": "Zitun pour ordinateur : la gestion scolaire de 2RAS TECH.",
+  "author": "2RAS TECH <contact@2rastech.com>",
+  "homepage": "https://zitun.app",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "app.zitun",
+    "productName": "Zitun",
+    "copyright": "© 2RAS TECH",
+    "files": [
+      "main.js",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Zitun-Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Zitun",
+      "runAfterFinish": true,
+      "language": "1036"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.education",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "Zitun-Mac.${ext}",
+      "extendInfo": {
+        "NSCameraUsageDescription": "La visio de Zitun utilise la caméra.",
+        "NSMicrophoneUsageDescription": "La visio de Zitun utilise le micro."
+      }
+    },
+    "dmg": {
+      "title": "Zitun"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Education",
+      "artifactName": "Zitun-Linux.${ext}"
+    }
+  }
+}

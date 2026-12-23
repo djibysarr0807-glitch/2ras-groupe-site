@@ -1,0 +1,50 @@
+name: Fabriquer Zitun pour ordinateur
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["logiciel-zitun/package.json"]
+
+permissions:
+  contents: write
+
+# Les fichiers vont dans la publication fixe « zitun-ordinateur » (jamais marquée « dernière »,
+# pour ne pas prendre la place des installateurs PENDA).
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Créer la publication si elle n'existe pas
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view zitun-ordinateur -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+          gh release create zitun-ordinateur -R "$GITHUB_REPOSITORY" --target main --latest=false \
+            --title "Zitun pour ordinateur" --notes "Installateurs Zitun pour Windows, Mac et Linux."
+
+  build:
+    needs: preparer
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: logiciel-zitun
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Fabriquer
+        run: npx electron-builder --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Publier
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload zitun-ordinateur dist/Zitun-*.exe dist/Zitun-*.dmg dist/Zitun-*.AppImage -R "$GITHUB_REPOSITORY" --clobber 2>/dev/null || gh release upload zitun-ordinateur $(ls dist/Zitun-*.exe dist/Zitun-*.dmg dist/Zitun-*.AppImage 2>/dev/null) -R "$GITHUB_REPOSITORY" --clobber
