@@ -285,8 +285,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:14px;color:var
 <div class="intro">
 <h2>Demandez votre démo</h2>
 <div id="introZ"><p>Zitun : vous recevez aussitôt par e-mail un lien vers un établissement fictif rempli comme en pleine année, avec un accès en un clic à chaque profil.</p></div>
-<div id="introP" hidden><p>PENDA : nous vous montrons une boutique fictive, en visio ou sur place, puis ce que voit votre comptable.</p>
-<div class="steps"><span><i>1</i>Vous remplissez le formulaire</span><span><i>2</i>Nous vous recontactons sous 24 h ouvrées</span><span><i>3</i>Démo d’environ 30 minutes</span></div></div>
+<div id="introP" hidden><p>PENDA : vous recevez aussitôt un lien vers une boutique fictive, avec une semaine de ventes, de crédits et de fermetures de caisse.</p>
+<div class="steps"><span><i>1</i>Vous remplissez le formulaire</span><span><i>2</i>Votre lien s’affiche tout de suite</span><span><i>3</i>Vous entrez comme patron, vendeur ou expert-comptable</span></div></div>
 <p>Une autre question ? Choisissez « Autre question » et écrivez-nous.</p>
 <p><a href="mailto:contact@2rastech.com">contact@2rastech.com</a></p>
 </div>
@@ -328,7 +328,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:14px;color:var
 <label class="full">Votre message<textarea id="txt" rows="3"></textarea></label>
 <p id="err" class="full">Merci d'indiquer votre nom, votre établissement ou organisation et un e-mail valide.</p>
 <button id="send" class="btn btn-accent full" type="submit">Recevoir mon accès à la démo</button>
-<p id="ok" class="full" role="status"></p>
+<div id="ok" class="full" role="status"></div>
 <p class="note full" id="noteTxt">Données de la démo fictives, remises à neuf chaque jour. Vos coordonnées servent uniquement à vous répondre.</p>
 </form>
 </div>
@@ -358,10 +358,11 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:14px;color:var
 {
   const $ = (id) => document.getElementById(id);
   const f = $('f'), ok = $('ok'), err = $('err'), btn = $('send');
-  const LABELS = { demo: 'Recevoir mon accès à la démo', penda: 'Demander ma démo PENDA', autre: 'Envoyer ma question' };
+  const LABELS = { demo: 'Recevoir mon accès à la démo', penda: 'Recevoir mon accès à la démo PENDA', autre: 'Envoyer ma question' };
+  const PENDA_URL = 'https://pen-dash-aura.lovable.app';
   const NOTES = {
     demo: 'Données de la démo fictives, remises à neuf chaque jour. Vos coordonnées servent uniquement à vous répondre.',
-    penda: 'Démo sur une boutique fictive. Vos coordonnées servent uniquement à vous répondre.',
+    penda: 'Données de la démo fictives, remises à neuf chaque jour. Vos coordonnées servent uniquement à vous répondre.',
     autre: 'Vos coordonnées servent uniquement à vous répondre.',
   };
   const sujet = { get value() { return (f.querySelector('input[name="sujet"]:checked') || {}).value || 'demo'; },
@@ -389,24 +390,41 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:14px;color:var
     if (!valid) return;
     ok.classList.remove('show');
     if (sujet.value !== 'demo') {
-      // PENDA et autres sujets : le message arrive dans la messagerie de l'équipe 2RAS TECH (et à contact@2rastech.com).
+      // PENDA : lien de démo immédiat (serveur PENDA) + avis à l'équipe 2RAS TECH (messagerie et contact@2rastech.com).
+      // Autre question : le message arrive dans la messagerie de l'équipe.
       const isP = sujet.value === 'penda';
       if (!isP && v('txt').length < 2) { err.textContent = 'Merci d\'écrire votre message.'; err.style.display = 'block'; return; }
-      const message = isP
-        ? 'Demande de démo PENDA\nProfil : ' + v('profil') + '\nIntéressé par : ' + v('interet') + '\nPoints de vente : ' + v('pdv') + (v('txt') ? '\n\n' + v('txt') : '')
-        : v('txt');
+      const notify = (message) => fetch('https://zitun.app/api/public/contact', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ full_name: v('nom'), organisation: v('etab'), email: v('mail'), phone: v('tel'), topic: isP ? 'organisations' : 'autre', message, website: v('website') }),
+      }).then((r) => r.json().catch(() => ({})).then((j) => { if (!r.ok || !j.ok) throw new Error(j.error || 'Envoi impossible pour le moment.'); }));
       btn.disabled = true; btn.textContent = 'Envoi…';
       try {
-        const r = await fetch('https://zitun.app/api/public/contact', {
-          method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ full_name: v('nom'), organisation: v('etab'), email: v('mail'), phone: v('tel'), topic: isP ? 'organisations' : 'autre', message, website: v('website') }),
-        });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || !j.ok) throw new Error(j.error || 'Envoi impossible pour le moment.');
-        ok.textContent = isP
-          ? 'Merci, votre demande de démo PENDA est bien arrivée. Nous vous recontactons sous 24 h ouvrées, par e-mail à ' + v('mail') + (v('tel') ? ' ou sur WhatsApp' : '') + '.'
-          : 'Merci, votre message est bien arrivé. Nous vous répondons par e-mail à ' + v('mail') + '.';
-        ok.classList.add('show');
+        if (isP) {
+          const r = await fetch(PENDA_URL + '/api/public/demo/request', {
+            method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ full_name: v('nom'), organisation: v('etab'), email: v('mail'), phone: v('tel'), profile: v('profil'), interest: v('interet'), shops: v('pdv'), message: v('txt'), website: v('website') }),
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || !j.ok) throw new Error(j.error || 'Démo indisponible pour le moment.');
+          if (!j.link) { ok.textContent = 'Merci, votre demande est bien arrivée.'; ok.classList.add('show'); return; }
+          // L'équipe est prévenue ; un échec ici ne bloque pas l'accès du visiteur.
+          notify('Demande de démo PENDA (lien envoyé automatiquement)\nProfil : ' + v('profil') + '\nIntéressé par : ' + v('interet') + '\nPoints de vente : ' + v('pdv') + (v('txt') ? '\n\n' + v('txt') : '')).catch(() => {});
+          ok.replaceChildren();
+          const p1 = document.createElement('p'); p1.style.margin = '0 0 10px';
+          p1.textContent = 'Votre démo PENDA est prête. Gardez ce lien : il fonctionne jusqu\'au ' + (j.expiresOn || '') + '.';
+          const a = document.createElement('a'); a.href = j.link; a.target = '_blank'; a.rel = 'noopener';
+          a.className = 'btn btn-mv'; a.style.minHeight = '48px'; a.textContent = 'Ouvrir la démo PENDA →';
+          const p2 = document.createElement('p'); p2.style.margin = '10px 0 0'; p2.style.fontSize = '13px'; p2.style.wordBreak = 'break-all';
+          p2.textContent = j.link;
+          ok.append(p1, a, p2);
+          ok.classList.add('show');
+          try { localStorage.setItem('penda-demo-link', j.link); } catch (_) { /* navigation privée */ }
+        } else {
+          await notify(v('txt'));
+          ok.textContent = 'Merci, votre message est bien arrivé. Nous vous répondons par e-mail à ' + v('mail') + '.';
+          ok.classList.add('show');
+        }
         const keep = sujet.value; f.reset(); sujet.value = keep; sync();
       } catch (x) {
         ok.textContent = x.message + ' Vous pouvez aussi nous écrire à contact@2rastech.com.';
