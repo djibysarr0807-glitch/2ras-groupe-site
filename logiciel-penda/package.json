@@ -1,0 +1,57 @@
+{
+  "name": "penda-boutique",
+  "productName": "PENDA Boutique",
+  "version": "1.0.0",
+  "description": "PENDA Boutique pour ordinateur : caisse, stock, crédit clients et factures. Par 2RAS TECH.",
+  "author": "2RAS TECH <contact@2rastech.com>",
+  "homepage": "https://penda.space",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never",
+    "release": "electron-builder --publish always"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "space.penda.boutique",
+    "productName": "PENDA Boutique",
+    "copyright": "© 2RAS TECH",
+    "files": ["main.js", "build/icon.png", "package.json"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "publish": [{ "provider": "github", "owner": "djibysarr0807-glitch", "repo": "2ras-groupe-site", "releaseType": "release" }],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png",
+      "artifactName": "PENDA-Boutique-Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PENDA Boutique",
+      "runAfterFinish": true,
+      "language": "1036"
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "icon": "build/icon.png",
+      "category": "public.app-category.business",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "PENDA-Boutique-Mac.${ext}"
+    },
+    "dmg": { "title": "PENDA Boutique" },
+    "linux": {
+      "target": [{ "target": "AppImage", "arch": ["x64"] }],
+      "icon": "build/icon.png",
+      "category": "Office",
+      "artifactName": "PENDA-Boutique-Linux.${ext}"
+    }
+  }
+}
