@@ -1,7 +1,7 @@
 {
   "name": "penda-boutique",
   "productName": "PENDA Boutique",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "PENDA Boutique pour ordinateur : caisse, stock, crédit clients et factures. Par 2RAS TECH.",
   "author": "2RAS TECH <contact@2rastech.com>",
   "homepage": "https://penda.space",
@@ -72,7 +72,10 @@
       "category": "public.app-category.business",
       "identity": "-",
       "hardenedRuntime": false,
-      "artifactName": "PENDA-Boutique-Mac.${ext}"
+      "artifactName": "PENDA-Boutique-Mac.${ext}",
+      "extendInfo": {
+        "NSCameraUsageDescription": "PENDA utilise la caméra pour scanner les codes-barres."
+      }
     },
     "dmg": {
       "title": "PENDA Boutique"
