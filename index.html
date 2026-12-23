@@ -437,7 +437,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:14px;color:var
         }
         const keep = sujet.value; f.reset(); sujet.value = keep; sync();
       } catch (x) {
-        ok.textContent = x.message + ' Vous pouvez aussi nous écrire à contact@2rastech.com.';
+        ok.textContent = /contact@2rastech\.com/.test(x.message) ? x.message : x.message + ' Vous pouvez aussi nous écrire à contact@2rastech.com.';
         ok.classList.add('show');
       } finally {
         btn.disabled = false; btn.textContent = LABELS[sujet.value];
@@ -458,7 +458,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:14px;color:var
       ok.classList.add('show');
       f.reset(); sujet.value = 'demo'; sync();
     } catch (x) {
-      ok.textContent = x.message + ' Vous pouvez aussi nous écrire à contact@2rastech.com.';
+      ok.textContent = /contact@2rastech\.com/.test(x.message) ? x.message : x.message + ' Vous pouvez aussi nous écrire à contact@2rastech.com.';
       ok.classList.add('show');
     } finally {
       btn.disabled = false; btn.textContent = LABELS[sujet.value];
