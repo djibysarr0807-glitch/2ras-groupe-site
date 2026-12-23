@@ -419,6 +419,16 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:14px;color:var
           p2.textContent = j.link;
           ok.append(p1, a, p2);
           ok.classList.add('show');
+          // Copie par e-mail (envoyée par la messagerie de Zitun) : sans effet sur l'accès si elle échoue.
+          const token = (j.link.split('t=')[1] || '').slice(0, 48);
+          const mail = v('mail');
+          fetch('https://zitun.app/api/public/penda-demo-mail', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) })
+            .then((r) => r.json()).then((m) => {
+              if (!m || !m.ok) return;
+              const p3 = document.createElement('p'); p3.style.margin = '8px 0 0'; p3.style.fontSize = '13px';
+              p3.textContent = 'Nous vous l\'avons aussi envoyé par e-mail à ' + mail + '.';
+              ok.append(p3);
+            }).catch(() => {});
           try { localStorage.setItem('penda-demo-link', j.link); } catch (_) { /* navigation privée */ }
         } else {
           await notify(v('txt'));
