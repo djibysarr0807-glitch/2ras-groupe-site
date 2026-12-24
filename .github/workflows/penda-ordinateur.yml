@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-15, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -30,3 +30,54 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+  # Version Mac fabriquée sur Linux (les machines Mac de GitHub sont souvent saturées) :
+  # deux .zip (puce Apple et Intel), signés « ad hoc » avec rcodesign pour que macOS accepte de les ouvrir.
+  mac-zip:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: logiciel-penda
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Outil de signature (rcodesign)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          tag=$(gh release list -R indygreg/apple-platform-rs --limit 60 --json tagName -q '[.[]|select(.tagName|startswith("apple-codesign/"))][0].tagName')
+          echo "rcodesign : $tag"
+          mkdir -p /tmp/rc
+          gh release download "$tag" -R indygreg/apple-platform-rs -p '*x86_64-unknown-linux-musl.tar.gz' -D /tmp/rc
+          tar -xzf /tmp/rc/*.tar.gz -C /tmp/rc
+          sudo install "$(find /tmp/rc -type f -name rcodesign | head -1)" /usr/local/bin/rcodesign
+          rcodesign --version
+      - name: Fabriquer (puce Apple et Intel)
+        run: npx electron-builder --mac dir --arm64 --x64 --publish never -c.mac.identity=null
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Signer et compresser
+        run: |
+          set -e
+          ls dist
+          sign_zip() {
+            app="$(find "$1" -maxdepth 1 -name '*.app' | head -1)"
+            test -n "$app"
+            rcodesign sign "$app"
+            rcodesign verify "$app" || true
+            (cd "$(dirname "$app")" && zip -qry "$GITHUB_WORKSPACE/logiciel-penda/$2" "$(basename "$app")")
+            ls -la "$2"
+          }
+          sign_zip dist/mac-arm64 PENDA-Boutique-Mac-Apple.zip
+          sign_zip dist/mac PENDA-Boutique-Mac-Intel.zip
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          gh release view "$v" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$v" -R "$GITHUB_REPOSITORY" --title "$v" --notes "PENDA Boutique pour ordinateur"
+          gh release upload "$v" PENDA-Boutique-Mac-Apple.zip PENDA-Boutique-Mac-Intel.zip -R "$GITHUB_REPOSITORY" --clobber
